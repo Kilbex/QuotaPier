@@ -17,7 +17,12 @@ public enum Zstd {
     private nonisolated(unsafe) static var customFileOpener: (@Sendable (URL) -> FileHandle?)?
 
     public static var fileOpener: (@Sendable (URL) -> FileHandle?) {
-        get { fileOpenerLock.withLock { customFileOpener } ?? { QuotaSupport.fileOpener($0) } }
+        get {
+            if let opener = fileOpenerLock.withLock({ customFileOpener }) {
+                return opener
+            }
+            return { @Sendable (url: URL) -> FileHandle? in QuotaSupport.fileOpener(url) }
+        }
         set { fileOpenerLock.withLock { customFileOpener = newValue } }
     }
 
