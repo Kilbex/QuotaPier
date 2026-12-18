@@ -1,0 +1,23 @@
+name: CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: swift test
+      - run: sh tools/build.sh
+      - run: |
+          BIN_DIR="$(swift build -c release --show-bin-path)"
+          "$BIN_DIR/quotapier" --version
+          "$BIN_DIR/quotapier" --help
+          "$BIN_DIR/quotapier" demo --json
+          "$BIN_DIR/quotapier" demo --compact
+          "$BIN_DIR/quotapier" price claude-opus-5-5 --input 50000 --output 8000 --cache-read 250000
