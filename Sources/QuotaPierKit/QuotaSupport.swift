@@ -732,11 +732,12 @@ extension Dictionary where Key == String, Value == Any {
     }
     func qpDouble(_ k: String) -> Double? {
         guard let value = self[k], type(of: value) != Bool.self, !qpIsBoolean(value) else { return nil }
-        return (value as? Double)
-            ?? (value as? Int).map(Double.init)
-            ?? (value as? Int64).map(Double.init)
-            ?? (value as? UInt64).map(Double.init)
-            ?? (value as? Float).map(Double.init)
+        if let number = value as? Double { return number }
+        if let number = value as? Int { return Double(number) }
+        if let number = value as? Int64 { return Double(number) }
+        if let number = value as? UInt64 { return Double(number) }
+        if let number = value as? Float { return Double(number) }
+        return nil
     }
     func qpDict(_ k: String) -> [String: Any]? { self[k] as? [String: Any] }
 }
