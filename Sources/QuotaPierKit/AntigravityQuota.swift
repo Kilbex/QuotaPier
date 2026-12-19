@@ -87,10 +87,10 @@ public enum AntigravityQuota {
 
         public var message: String {
             switch self {
-            case .unsupportedCLI: "Checking quota here requires agy \(AntigravityQuota.minimumVersion) or later. You can also open Antigravity Settings → Usage."
-            case .timedOut: "Antigravity took too long to reply. Try checking again."
-            case .unavailable: "agy couldn’t get account quota. Open /usage in agy to check your sign-in and plan."
-            case .unreadable: "agy returned no readable quota windows. Check /usage in agy for details."
+            case .unsupportedCLI: QuotaPierLocalization.format("Checking quota here requires agy %@ or later. You can also open Antigravity Settings → Usage.", AntigravityQuota.minimumVersion)
+            case .timedOut: QuotaPierLocalization.string("Antigravity took too long to reply. Try checking again.")
+            case .unavailable: QuotaPierLocalization.string("agy couldn’t get account quota. Open /usage in agy to check your sign-in and plan.")
+            case .unreadable: QuotaPierLocalization.string("agy returned no readable quota windows. Check /usage in agy for details.")
             }
         }
     }

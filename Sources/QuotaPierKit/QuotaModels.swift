@@ -227,49 +227,64 @@ public struct QuotaReading: Identifiable, Sendable, Equatable {
     }
 
     public var remainingLabel: String {
-        remaining == nil ? "Awaiting update" : "\(percentLabel) left" + (isFresh ? "" : " at last reading")
+        guard remaining != nil else { return QuotaPierLocalization.string("Awaiting update") }
+        return isFresh
+            ? QuotaPierLocalization.format("%@ left", percentLabel)
+            : QuotaPierLocalization.format("%@ left at last reading", percentLabel)
+    }
+
+    /// Formatted remaining duration until reset when the reset is still in the future.
+    public var resetDurationLabel: String? {
+        guard window.hasInvalidResetTimestamp != true, let reset = window.resetsAt else { return nil }
+        let seconds = reset.timeIntervalSince(now)
+        guard seconds > 0 else { return nil }
+        return Self.formatDuration(seconds)
     }
 
     public var resetLabel: String {
-        if window.hasInvalidResetTimestamp == true { return "Reset time unavailable" }
-        guard let reset = window.resetsAt else { return "Reset time not recorded" }
+        if window.hasInvalidResetTimestamp == true { return QuotaPierLocalization.string("Reset time unavailable") }
+        guard let reset = window.resetsAt else { return QuotaPierLocalization.string("Reset time not recorded") }
         let seconds = reset.timeIntervalSince(now)
-        guard let duration = Self.formatDuration(abs(seconds)) else { return "Reset time unavailable" }
-        guard seconds > 0 else { return "Reset passed · awaiting update" }
-        return "Resets in \(duration)"
+        guard let duration = Self.formatDuration(abs(seconds)) else { return QuotaPierLocalization.string("Reset time unavailable") }
+        guard seconds > 0 else { return QuotaPierLocalization.string("Reset passed · awaiting update") }
+        return QuotaPierLocalization.format("Resets in %@", duration)
     }
 
     public var menuResetClause: String? {
-        guard !hasReset, window.resetsAt != nil else { return nil }
-        let label = resetLabel
-        guard label.hasPrefix("Resets in ") else { return nil }
-        return "resets in " + label.dropFirst("Resets in ".count)
+        guard !hasReset, let duration = resetDurationLabel else { return nil }
+        return QuotaPierLocalization.format("resets in %@", duration)
     }
 
     public var cacheLabel: String {
-        guard let fetched = window.fetchedAt else { return "Cache time not recorded" }
+        guard let fetched = window.fetchedAt else { return QuotaPierLocalization.string("Cache time not recorded") }
         let age = now.timeIntervalSince(fetched)
-        guard let duration = Self.formatDuration(abs(age)) else { return "Cache time unavailable" }
-        if age < -60 { return "Cache time is in the future" }
-        return age < 60 ? "Cached just now" : "Cached \(duration) ago"
+        guard let duration = Self.formatDuration(abs(age)) else { return QuotaPierLocalization.string("Cache time unavailable") }
+        if age < -60 { return QuotaPierLocalization.string("Cache time is in the future") }
+        return age < 60
+            ? QuotaPierLocalization.string("Cached just now")
+            : QuotaPierLocalization.format("Cached %@ ago", duration)
     }
 
     public var displayWindowName: String {
-        let base = window.label.replacingOccurrences(of: " · ", with: " ")
+        let base = QuotaPierLocalization.localizeWindowLabel(window.label.replacingOccurrences(of: " · ", with: " "))
         let family = window.scopeLabel == nil ? window.limitName?.trimmingCharacters(in: .whitespaces) : nil
         return [base, family].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " ")
     }
 
     public static func formatDuration(_ seconds: TimeInterval) -> String? {
         guard seconds.isFinite, seconds >= 0, seconds / 86400 < 9.2e18 else { return nil }
-        if seconds < 60 { return "<1m" }
-        if seconds < 3600 { return "\(Int(seconds / 60))m" }
+        if seconds < 60 { return QuotaPierLocalization.string("duration.under1m") }
+        if seconds < 3600 { return QuotaPierLocalization.format("duration.m", Int(seconds / 60)) }
         if seconds < 86400 {
             let hours = Int(seconds / 3600), minutes = Int(seconds.truncatingRemainder(dividingBy: 3600) / 60)
-            return minutes == 0 ? "\(hours)h" : "\(hours)h \(minutes)m"
+            return minutes == 0
+                ? QuotaPierLocalization.format("duration.h", hours)
+                : QuotaPierLocalization.format("duration.hm", hours, minutes)
         }
         let days = Int(seconds / 86400), hours = Int(seconds.truncatingRemainder(dividingBy: 86400) / 3600)
-        return hours == 0 ? "\(days)d" : "\(days)d \(hours)h"
+        return hours == 0
+            ? QuotaPierLocalization.format("duration.d", days)
+            : QuotaPierLocalization.format("duration.dh", days, hours)
     }
 }
 

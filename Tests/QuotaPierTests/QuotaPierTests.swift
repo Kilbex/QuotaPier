@@ -1285,3 +1285,64 @@ struct QuotaPierTests {
         #expect(QuotaReader.parseRFC3339("2026-12-17T17:00:00+02") == QuotaReader.parseRFC3339("2026-12-17T15:00:00Z"))
     }
 }
+
+@Suite("QuotaPierLocalization", .serialized)
+struct QuotaPierLocalizationTests {
+    @Test("Language parsing and resolution respect explicit flag, env vars, POSIX C, and preferred languages")
+    func languageResolution() {
+        #expect(QuotaPierLanguage.parse("en") == .en)
+        #expect(QuotaPierLanguage.parse("zh_CN.UTF-8") == .zhHans)
+        #expect(QuotaPierLanguage.parse("zh-TW") == .zhHant)
+        #expect(QuotaPierLanguage.parse("ja_JP.UTF-8") == .ja)
+        #expect(QuotaPierLanguage.parse("ko_KR.UTF-8") == .ko)
+        #expect(QuotaPierLanguage.parse("es") == .es)
+        #expect(QuotaPierLanguage.parse("fr") == .fr)
+        #expect(QuotaPierLanguage.parse("de") == .de)
+        #expect(QuotaPierLanguage.parse("POSIX") == .en)
+        #expect(QuotaPierLanguage.parse("xx-YY") == nil)
+
+        #expect(QuotaPierLanguage.resolve(explicit: "ko", environment: ["QUOTAPIER_LANG": "ja"], preferredLanguages: ["fr"]) == .ko)
+        #expect(QuotaPierLanguage.resolve(environment: ["QUOTAPIER_LANG": "zh-Hans", "LANG": "de_DE.UTF-8"], preferredLanguages: ["es"]) == .zhHans)
+        #expect(QuotaPierLanguage.resolve(environment: ["LC_ALL": "C"], preferredLanguages: ["ja-JP"]) == .en)
+    }
+
+    @Test("Catalog covers all keys across 8 languages and localizes readings, notices, and Antigravity failures")
+    func catalogAndLocalizedReadings() {
+        let englishKeys = Set(QuotaPierL10nCatalog.tables[.en]?.keys.map { $0 } ?? [])
+        #expect(!englishKeys.isEmpty)
+        for lang in QuotaPierLanguage.allCases {
+            let table = QuotaPierL10nCatalog.tables[lang] ?? [:]
+            #expect(Set(table.keys) == englishKeys, "Language \(lang.rawValue) key mismatch")
+            for (k, v) in table {
+                #expect(!v.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty, "Empty translation for \(lang.rawValue): \(k)")
+            }
+        }
+        let now = Date(timeIntervalSince1970: 1_800_000_000)
+        let report = QuotaDemo.makeReport(now: now)
+        let first = report.snapshot.readings(at: now)[0]
+        QuotaPierLocalization.withLanguage(.zhHans) {
+            #expect(first.displayWindowName == "5 小时")
+            #expect(first.cacheLabel.contains("缓存"))
+            #expect(first.resetLabel.contains("重置"))
+            #expect(AntigravityQuota.Failure.timedOut.message.contains("超时"))
+            let notice = QuotaNotifier.notice(.low, first)
+            #expect(notice.title.contains("偏低"))
+        }
+        QuotaPierLocalization.withLanguage(.ja) {
+            #expect(first.displayWindowName == "5時間")
+            #expect(first.resetLabel.contains("リセット"))
+            #expect(AntigravityQuota.Failure.timedOut.message.contains("タイムアウト"))
+        }
+        QuotaPierLocalization.withLanguage(.ko) {
+            #expect(first.displayWindowName == "5시간")
+            #expect(first.resetLabel.contains("초기화"))
+            #expect(AntigravityQuota.Failure.timedOut.message.contains("초과"))
+        }
+    }
+
+    @Test("CJK display width and padding align columns accurately")
+    func displayWidth() {
+        #expect(QuotaPierLocalization.displayWidth("智能体") == 6)
+        #expect(QuotaPierLocalization.displayWidth(QuotaPierLocalization.pad("智能体", 10)) == 10)
+    }
+}

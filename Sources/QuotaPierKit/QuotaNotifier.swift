@@ -158,11 +158,12 @@ public enum QuotaNotifier {
     }
 
     public static func windowName(_ reading: QuotaReading) -> String {
-        "\(reading.window.agent.shortName) \(reading.displayWindowName) window"
+        QuotaPierLocalization.format("%@ %@ window", reading.window.agent.shortName, reading.displayWindowName)
     }
 
     private static func formatClock(_ d: Date) -> String {
         let f = DateFormatter()
+        f.locale = QuotaPierLocalization.current.locale
         f.dateStyle = .none
         f.timeStyle = .short
         return f.string(from: d)
@@ -171,25 +172,29 @@ public enum QuotaNotifier {
     public static func notice(_ kind: QuotaNotice.Kind, _ reading: QuotaReading) -> QuotaNotice {
         let w = reading.window
         let name = windowName(reading)
-        let asOf = "As \(w.agent.displayName) reported" + (w.fetchedAt.map { " at \(formatClock($0))" } ?? "") + "."
-        let reset = reading.menuResetClause.map { $0.prefix(1).uppercased() + $0.dropFirst() }
+        let asOf: String = if let fetched = w.fetchedAt {
+            QuotaPierLocalization.format("As %@ reported at %@.", w.agent.displayName, formatClock(fetched))
+        } else {
+            QuotaPierLocalization.format("As %@ reported.", w.agent.displayName)
+        }
+        let reset = reading.resetDurationLabel.map { QuotaPierLocalization.format("Resets in %@", $0) }
         let title: String
         var parts: [String] = []
         switch kind {
         case .low:
-            title = "\(name) is running low"
-            parts.append("\(reading.percentLabel) left")
+            title = QuotaPierLocalization.format("%@ is running low", name)
+            parts.append(QuotaPierLocalization.format("%@ left", reading.percentLabel))
         case .exhausted:
             if w.spendControlReached == true {
-                title = "\(name): spend control reached"
+                title = QuotaPierLocalization.format("%@: spend control reached", name)
             } else if w.usedPercent >= 100 {
-                title = "\(name) limit reached"
+                title = QuotaPierLocalization.format("%@ limit reached", name)
             } else {
-                title = "\(name) is nearly used up"
-                parts.append("\(reading.percentLabel) left")
+                title = QuotaPierLocalization.format("%@ is nearly used up", name)
+                parts.append(QuotaPierLocalization.format("%@ left", reading.percentLabel))
             }
         case .reset:
-            title = "\(name): reset time reached"
+            title = QuotaPierLocalization.format("%@: reset time reached", name)
         }
         if let reset { parts.append(reset) }
         let body = (parts.isEmpty ? "" : parts.joined(separator: " · ") + ". ") + asOf
@@ -198,13 +203,21 @@ public enum QuotaNotifier {
 
     public static func resetNotice(_ reading: QuotaReading, at reset: Date, productName: String = QuotaPierBuildInfo.name) -> QuotaNotice {
         let w = reading.window
-        let spent = "\(w.usedPercentWhole)% spent"
-        let when = w.fetchedAt.map { " at \(formatClock($0))" } ?? ""
-        let body = "The reset time \(w.agent.displayName) published has come. A reading\(when) had this window \(spent); "
-            + "check current usage in \(w.agent.displayName). \(productName) updates when the agent writes a new local reading."
+        let body: String
+        if let fetched = w.fetchedAt {
+            body = QuotaPierLocalization.format(
+                "The reset time %@ published has come. A reading at %@ had this window %lld%% spent; check current usage in %@. %@ updates when the agent writes a new local reading.",
+                w.agent.displayName, formatClock(fetched), w.usedPercentWhole, w.agent.displayName, productName
+            )
+        } else {
+            body = QuotaPierLocalization.format(
+                "The reset time %@ published has come. A reading had this window %lld%% spent; check current usage in %@. %@ updates when the agent writes a new local reading.",
+                w.agent.displayName, w.usedPercentWhole, w.agent.displayName, productName
+            )
+        }
         return QuotaNotice(
             id: noticeID(.reset, w), kind: .reset, windowID: w.id,
-            title: "\(windowName(reading)): reset time reached", body: body, deliverAt: reset
+            title: QuotaPierLocalization.format("%@: reset time reached", windowName(reading)), body: body, deliverAt: reset
         )
     }
 }

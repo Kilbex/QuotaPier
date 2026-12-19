@@ -4,15 +4,19 @@ import QuotaPierKit
 
 @main
 struct QuotaPierMain {
+    private static func tr(_ key: String) -> String { QuotaPierLocalization.string(key) }
+
     static func main() async {
         signal(SIGPIPE, SIG_IGN)
-        let args = Array(CommandLine.arguments.dropFirst())
+        let rawArgs = Array(CommandLine.arguments.dropFirst())
+        let args = extractLeadingLanguage(rawArgs)
         guard let first = args.first else {
             await runStatus([])
             exit(0)
         }
         switch first {
         case "-h", "--help", "help":
+            _ = extractLanguageFlag(Array(args.dropFirst()))
             printUsage()
             exit(0)
         case "-V", "--version", "version":
@@ -32,9 +36,58 @@ struct QuotaPierMain {
             if first.hasPrefix("-") {
                 await runStatus(args)
             } else {
-                failUsage("Unknown command: \(first)")
+                failUsage(QuotaPierLocalization.format("Unknown command: %@", first))
             }
         }
+    }
+
+    private static func extractLeadingLanguage(_ args: [String]) -> [String] {
+        var i = 0
+        while i < args.count {
+            let a = args[i]
+            if a == "--lang" {
+                guard i + 1 < args.count else { failUsage(QuotaPierLocalization.format("Missing value for %@", "--lang")) }
+                applyLanguage(args[i + 1])
+                i += 2
+            } else if a.hasPrefix("--lang=") {
+                applyLanguage(String(a.dropFirst("--lang=".count)))
+                i += 1
+            } else {
+                break
+            }
+        }
+        return Array(args[i...])
+    }
+
+    private static func extractLanguageFlag(_ args: [String]) -> [String] {
+        var out: [String] = []
+        var i = 0
+        while i < args.count {
+            let a = args[i]
+            if a == "--" {
+                out.append(contentsOf: args[i...])
+                break
+            } else if a == "--lang" {
+                guard i + 1 < args.count else { failUsage(QuotaPierLocalization.format("Missing value for %@", "--lang")) }
+                applyLanguage(args[i + 1])
+                i += 2
+            } else if a.hasPrefix("--lang=") {
+                applyLanguage(String(a.dropFirst("--lang=".count)))
+                i += 1
+            } else {
+                out.append(a)
+                i += 1
+            }
+        }
+        return out
+    }
+
+    private static func applyLanguage(_ raw: String) {
+        guard let parsed = QuotaPierLanguage.parse(raw) else {
+            let supported = QuotaPierLanguage.allCases.map(\.rawValue).joined(separator: ", ")
+            failUsage(QuotaPierLocalization.format("Unknown language '%@'. Supported languages: %@", raw, supported))
+        }
+        QuotaPierLocalization.overrideLanguage = parsed
     }
 
     // MARK: - Commands
@@ -43,10 +96,10 @@ struct QuotaPierMain {
         let opts = parseOptions(args, allowed: [.compact, .json])
         if opts.help { printUsage(); return }
         if !opts.positional.isEmpty {
-            failUsage("Unexpected argument for demo: \(opts.positional[0])")
+            failUsage(QuotaPierLocalization.format("Unexpected argument for demo: %@", opts.positional[0]))
         }
         if opts.compact && opts.json {
-            failUsage("Options --compact and --json cannot be used together.")
+            failUsage(tr("Options --compact and --json cannot be used together."))
         }
         let now = Date()
         let report = QuotaDemo.makeReport(now: now)
@@ -58,17 +111,17 @@ struct QuotaPierMain {
             print(compactLine(report.snapshot, now: now))
             return
         }
-        print("QuotaPier \(QuotaPierBuildInfo.version) — offline demo (reads no user files)")
+        print(QuotaPierLocalization.format("QuotaPier %@ — offline demo (reads no user files)", QuotaPierBuildInfo.version))
         print("")
         printSnapshotTable(report.snapshot, now: now)
         if !report.alerts.deliver.isEmpty {
-            print("\nTriggered alerts:")
+            print("\n" + tr("Triggered alerts:"))
             for notice in report.alerts.deliver {
                 print("  [\(notice.kind.rawValue.uppercased())] \(notice.title) — \(notice.body)")
             }
         }
         if let cost = report.sampleCostUSD {
-            print("\nSample API-rate estimate (claude-opus-5-5, 50K in / 8K out / 250K cache read / 20K cache write): \(formatUSD(cost))")
+            print("\n" + QuotaPierLocalization.format("Sample API-rate estimate (claude-opus-5-5, 50K in / 8K out / 250K cache read / 20K cache write): %@", formatUSD(cost)))
         }
     }
 
@@ -76,13 +129,13 @@ struct QuotaPierMain {
         let opts = parseOptions(args, allowed: [.agent, .antigravity, .cachedAntigravity, .compact, .json])
         if opts.help { printUsage(); return }
         if !opts.positional.isEmpty {
-            failUsage("Unexpected argument for status: \(opts.positional[0])")
+            failUsage(QuotaPierLocalization.format("Unexpected argument for status: %@", opts.positional[0]))
         }
         if opts.compact && opts.json {
-            failUsage("Options --compact and --json cannot be used together.")
+            failUsage(tr("Options --compact and --json cannot be used together."))
         }
         if opts.liveAntigravity && opts.cachedAntigravity {
-            failUsage("Options --antigravity and --cached-antigravity cannot be used together.")
+            failUsage(tr("Options --antigravity and --cached-antigravity cannot be used together."))
         }
         let now = Date()
         let snap = await readSnapshot(opts: opts, now: now)
@@ -96,18 +149,18 @@ struct QuotaPierMain {
             return
         }
         if snap.windows.isEmpty {
-            print("No local quota windows found.")
+            print(tr("No local quota windows found."))
             if !snap.expiredWindows.isEmpty {
                 let expired = snap.expiredWindows.map(sanitizeTerminal).joined(separator: ", ")
-                print("Expired cached windows: \(expired)")
+                print(QuotaPierLocalization.format("Expired cached windows: %@", expired))
             }
-            print("Tip: run `quotapier demo` for an offline preview, or pass `--antigravity` to query `agy /usage`.")
+            print(tr("Tip: run `quotapier demo` for an offline preview, or pass `--antigravity` to query `agy /usage`."))
             return
         }
         printSnapshotTable(snap, now: now)
         if !snap.expiredWindows.isEmpty {
             let expired = snap.expiredWindows.map(sanitizeTerminal).joined(separator: ", ")
-            print("\nExpired (dropped): \(expired)")
+            print("\n" + QuotaPierLocalization.format("Expired (dropped): %@", expired))
         }
     }
 
@@ -115,13 +168,13 @@ struct QuotaPierMain {
         let opts = parseOptions(args, allowed: [.agent, .harvest, .store, .json])
         if opts.help { printUsage(); return }
         if !opts.positional.isEmpty {
-            failUsage("Unexpected argument for history: \(opts.positional[0])")
+            failUsage(QuotaPierLocalization.format("Unexpected argument for history: %@", opts.positional[0]))
         }
         let store: QuotaHistory
         if let storePath = opts.storePath {
             let url = URL(fileURLWithPath: QuotaSupport.expandTilde(storePath))
             if QuotaSupport.isDirectory(url) {
-                failUsage("Path for --store is a directory, expected a file path: \(storePath)")
+                failUsage(QuotaPierLocalization.format("Path for --store is a directory, expected a file path: %@", storePath))
             }
             store = QuotaHistory(file: url)
         } else {
@@ -138,7 +191,7 @@ struct QuotaPierMain {
             let samples = live.windows.compactMap(QuotaSample.init)
             _ = await store.record(samples)
             if let saveError = await store.lastPersistenceError() {
-                fputs("Error: failed to save quota history: \(saveError)\n", stderr)
+                fputs(QuotaPierLocalization.format("Error: failed to save quota history: %@", saveError) + "\n", stderr)
                 exit(1)
             }
         }
@@ -154,16 +207,18 @@ struct QuotaPierMain {
             return
         }
         if history.series.isEmpty {
-            print("No quota history samples recorded yet. Pass `--harvest` to backfill from local Codex rollouts and current Claude cache.")
+            print(tr("No quota history samples recorded yet. Pass `--harvest` to backfill from local Codex rollouts and current Claude cache."))
             return
         }
         let sorted = history.series.sorted(by: { $0.key < $1.key }).map { (sanitizeTerminal($0.key), $0.value) }
-        let windowWidth = min(54, max(34, (sorted.map(\.0.count).max() ?? 34) + 2))
-        print(pad("WINDOW", windowWidth) + pad("SAMPLES", 9) + pad("LATEST", 9) + "TREND")
-        print(String(repeating: "-", count: windowWidth + 9 + 9 + 24))
+        let windowWidth = min(54, max(34, (sorted.map { QuotaPierLocalization.displayWidth($0.0) }.max() ?? 34) + 2))
+        let samplesWidth = max(9, QuotaPierLocalization.displayWidth(tr("SAMPLES")) + 2)
+        let latestWidth = max(9, QuotaPierLocalization.displayWidth(tr("LATEST")) + 2)
+        print(pad(tr("WINDOW"), windowWidth) + pad(tr("SAMPLES"), samplesWidth) + pad(tr("LATEST"), latestWidth) + tr("TREND"))
+        print(String(repeating: "-", count: windowWidth + samplesWidth + latestWidth + 24))
         for (windowID, samples) in sorted {
             let latest = samples.last.map { "\(QuotaWindow.wholeSpent($0.usedPercent))%" } ?? "—"
-            print(pad(windowID, windowWidth) + pad("\(samples.count)", 9) + pad(latest, 9) + sparkline(samples.suffix(24).map(\.usedPercent)))
+            print(pad(windowID, windowWidth) + pad("\(samples.count)", samplesWidth) + pad(latest, latestWidth) + sparkline(samples.suffix(24).map(\.usedPercent)))
         }
     }
 
@@ -171,16 +226,16 @@ struct QuotaPierMain {
         let opts = parseOptions(args, allowed: [.agent, .antigravity, .cachedAntigravity, .ledger, .dryRun, .json])
         if opts.help { printUsage(); return }
         if !opts.positional.isEmpty {
-            failUsage("Unexpected argument for check-alerts: \(opts.positional[0])")
+            failUsage(QuotaPierLocalization.format("Unexpected argument for check-alerts: %@", opts.positional[0]))
         }
         if opts.liveAntigravity && opts.cachedAntigravity {
-            failUsage("Options --antigravity and --cached-antigravity cannot be used together.")
+            failUsage(tr("Options --antigravity and --cached-antigravity cannot be used together."))
         }
         let store: QuotaNoticeStore
         if let ledgerPath = opts.ledgerPath {
             let url = URL(fileURLWithPath: QuotaSupport.expandTilde(ledgerPath))
             if QuotaSupport.isDirectory(url) {
-                failUsage("Path for --ledger is a directory, expected a file path: \(ledgerPath)")
+                failUsage(QuotaPierLocalization.format("Path for --ledger is a directory, expected a file path: %@", ledgerPath))
             }
             store = QuotaNoticeStore(file: url)
         } else {
@@ -192,7 +247,7 @@ struct QuotaPierMain {
         do {
             decision = try await store.apply(snap, at: now, dryRun: opts.dryRun)
         } catch {
-            fputs("Error: failed to save alert ledger: \(error.localizedDescription)\n", stderr)
+            fputs(QuotaPierLocalization.format("Error: failed to save alert ledger: %@", error.localizedDescription) + "\n", stderr)
             exit(1)
         }
         if opts.json {
@@ -200,7 +255,7 @@ struct QuotaPierMain {
             return
         }
         if decision.isEmpty {
-            print("No new quota alerts.")
+            print(tr("No new quota alerts."))
             return
         }
         let iso = ISO8601DateFormatter()
@@ -208,10 +263,10 @@ struct QuotaPierMain {
             print("[\(notice.kind.rawValue.uppercased())] \(sanitizeTerminal(notice.title)) — \(sanitizeTerminal(notice.body))")
         }
         for notice in decision.schedule {
-            print("[RESET SCHEDULED] \(sanitizeTerminal(notice.title)) at \(notice.deliverAt.map { iso.string(from: $0) } ?? "—")")
+            print(QuotaPierLocalization.format("[RESET SCHEDULED] %@ at %@", sanitizeTerminal(notice.title), notice.deliverAt.map { iso.string(from: $0) } ?? "—"))
         }
         for cancelled in decision.cancel {
-            print("[CANCELLED] \(sanitizeTerminal(cancelled))")
+            print(QuotaPierLocalization.format("[CANCELLED] %@", sanitizeTerminal(cancelled)))
         }
     }
 
@@ -227,15 +282,15 @@ struct QuotaPierMain {
         let opts = parseOptions(args, allowed: [.input, .output, .cacheRead, .cacheWrite, .cacheWrite1h, .fast, .batch, .us, .json])
         if opts.help { printUsage(); return }
         if opts.positional.count > 1 {
-            failUsage("Unexpected extra argument for price: \(opts.positional[1])")
+            failUsage(QuotaPierLocalization.format("Unexpected extra argument for price: %@", opts.positional[1]))
         }
         if opts.fastMode && opts.batchMode {
-            failUsage("Options --fast and --batch cannot be used together.")
+            failUsage(tr("Options --fast and --batch cannot be used together."))
         }
         let hasUsage = opts.hasUsageFlag
         if let model = opts.positional.first {
             if !hasUsage && (opts.fastMode || opts.batchMode || opts.usInference) {
-                failUsage("Specify at least one token count (--input, --output, --cache-read, --cache-write, --cache-write-1h) when using --fast, --batch, or --us.")
+                failUsage(tr("Specify at least one token count (--input, --output, --cache-read, --cache-write, --cache-write-1h) when using --fast, --batch, or --us."))
             }
             let std = Pricing.price(for: model)
             let fast = Pricing.fastPrice(for: model)
@@ -258,22 +313,28 @@ struct QuotaPierMain {
                 return
             }
             guard let std else {
-                fputs("\(model): n/a (not in published price table v\(Pricing.tableVersion))\n", stderr)
+                fputs(QuotaPierLocalization.format("%@: n/a (not in published price table v%lld)", model, Pricing.tableVersion) + "\n", stderr)
                 exit(1)
             }
-            print("\(sanitizeTerminal(model)) (table v\(Pricing.tableVersion), USD per 1M tokens):")
-            print("  Standard : input \(formatUSD(std.input)) · output \(formatUSD(std.output)) · cache read \(formatUSD(std.cacheRead)) · cache write 5m \(formatUSD(std.cacheWrite5m)) / 1h \(formatUSD(std.cacheWrite1h))")
+            print(QuotaPierLocalization.format("%@ (table v%lld, USD per 1M tokens):", sanitizeTerminal(model), Pricing.tableVersion))
+            print(QuotaPierLocalization.format(
+                "  Standard : input %@ · output %@ · cache read %@ · cache write 5m %@ / 1h %@",
+                formatUSD(std.input), formatUSD(std.output), formatUSD(std.cacheRead), formatUSD(std.cacheWrite5m), formatUSD(std.cacheWrite1h)
+            ))
             if let fast {
-                print("  Fast mode: input \(formatUSD(fast.input)) · output \(formatUSD(fast.output)) · cache read \(formatUSD(fast.cacheRead)) · cache write 5m \(formatUSD(fast.cacheWrite5m)) / 1h \(formatUSD(fast.cacheWrite1h))")
+                print(QuotaPierLocalization.format(
+                    "  Fast mode: input %@ · output %@ · cache read %@ · cache write 5m %@ / 1h %@",
+                    formatUSD(fast.input), formatUSD(fast.output), formatUSD(fast.cacheRead), formatUSD(fast.cacheWrite5m), formatUSD(fast.cacheWrite1h)
+                ))
             }
             if hasUsage {
-                print("  Estimate : \(est.map(formatUSD) ?? "n/a")")
+                print(QuotaPierLocalization.format("  Estimate : %@", est.map(formatUSD) ?? "n/a"))
             }
             return
         }
 
         if hasUsage || opts.fastMode || opts.batchMode || opts.usInference {
-            failUsage("Specify a MODEL when using token or service-tier options.")
+            failUsage(tr("Specify a MODEL when using token or service-tier options."))
         }
 
         if opts.json {
@@ -281,12 +342,17 @@ struct QuotaPierMain {
             emitJSON(Pricing.catalog.map { Row(model: $0.model, standard: $0.price, fast: $0.fastPrice) })
             return
         }
-        print("API-rate catalog (table v\(Pricing.tableVersion), USD / 1M tokens)")
-        print(pad("MODEL", 24) + pad("INPUT", 10) + pad("OUTPUT", 10) + pad("CACHE R", 10) + "FAST IN/OUT")
-        print(String(repeating: "-", count: 70))
+        print(QuotaPierLocalization.format("API-rate catalog (table v%lld, USD / 1M tokens)", Pricing.tableVersion))
+        let modelWidth = max(24, QuotaPierLocalization.displayWidth(tr("MODEL")) + 2)
+        let inputWidth = max(10, QuotaPierLocalization.displayWidth(tr("INPUT")) + 2)
+        let outputWidth = max(10, QuotaPierLocalization.displayWidth(tr("OUTPUT")) + 2)
+        let cacheWidth = max(10, QuotaPierLocalization.displayWidth(tr("CACHE R")) + 2)
+        let fastLabel = tr("FAST IN/OUT")
+        print(pad(tr("MODEL"), modelWidth) + pad(tr("INPUT"), inputWidth) + pad(tr("OUTPUT"), outputWidth) + pad(tr("CACHE R"), cacheWidth) + fastLabel)
+        print(String(repeating: "-", count: max(70, modelWidth + inputWidth + outputWidth + cacheWidth + QuotaPierLocalization.displayWidth(fastLabel) + 4)))
         for row in Pricing.catalog {
             let fastText = row.fastPrice.map { "\(formatUSD($0.input))/\(formatUSD($0.output))" } ?? "—"
-            print(pad(row.model, 24) + pad(formatUSD(row.price.input), 10) + pad(formatUSD(row.price.output), 10) + pad(formatUSD(row.price.cacheRead), 10) + fastText)
+            print(pad(row.model, modelWidth) + pad(formatUSD(row.price.input), inputWidth) + pad(formatUSD(row.price.output), outputWidth) + pad(formatUSD(row.price.cacheRead), cacheWidth) + fastText)
         }
     }
 
@@ -332,18 +398,18 @@ struct QuotaPierMain {
                         do {
                             try AntigravityQuota.saveThrowing(live)
                         } catch {
-                            fputs("Warning: could not save Antigravity quota cache: \(error.localizedDescription)\n", stderr)
+                            fputs(QuotaPierLocalization.format("Warning: could not save Antigravity quota cache: %@", error.localizedDescription) + "\n", stderr)
                         }
                         snap.windows += live
                     } catch let failure as AntigravityQuota.Failure {
-                        fputs("Warning: \(failure.message)\n", stderr)
+                        fputs(QuotaPierLocalization.format("Warning: %@", failure.message) + "\n", stderr)
                         snap.windows += AntigravityQuota.lastCheck()
                     } catch {
-                        fputs("Warning: Antigravity quota check failed: \(error.localizedDescription)\n", stderr)
+                        fputs(QuotaPierLocalization.format("Warning: Antigravity quota check failed: %@", error.localizedDescription) + "\n", stderr)
                         snap.windows += AntigravityQuota.lastCheck()
                     }
                 } else {
-                    fputs("Warning: 'agy' CLI not found in PATH; using cached Antigravity quota if available.\n", stderr)
+                    fputs(tr("Warning: 'agy' CLI not found in PATH; using cached Antigravity quota if available.") + "\n", stderr)
                     snap.windows += AntigravityQuota.lastCheck()
                 }
             } else {
@@ -373,14 +439,23 @@ struct QuotaPierMain {
                 sanitizeTerminal(reading.cacheLabel)
             )
         }
-        let agentWidth = max(13, (rows.map(\.agent.count).max() ?? 11) + 2)
-        let windowWidth = min(36, max(24, (rows.map(\.window.count).max() ?? 22) + 2))
-        let resetWidth = max(18, (rows.map(\.reset.count).max() ?? 16) + 2)
-        let freshWidth = max(9, rows.map(\.fresh.count).max() ?? 9)
-        print(pad("AGENT", agentWidth) + pad("WINDOW", windowWidth) + pad("BAR", 14) + pad("LEFT", 7) + pad("RESET", resetWidth) + "FRESHNESS")
-        print(String(repeating: "-", count: agentWidth + windowWidth + 14 + 7 + resetWidth + freshWidth))
+        let agentHeader = tr("AGENT")
+        let windowHeader = tr("WINDOW")
+        let barHeader = tr("BAR")
+        let leftHeader = tr("LEFT")
+        let resetHeader = tr("RESET")
+        let freshHeader = tr("FRESHNESS")
+        let w = QuotaPierLocalization.displayWidth
+        let agentWidth = max(13, max(w(agentHeader), rows.map { w($0.agent) }.max() ?? 11) + 2)
+        let windowWidth = min(38, max(24, max(w(windowHeader), rows.map { w($0.window) }.max() ?? 22) + 2))
+        let barWidth = max(14, w(barHeader) + 2)
+        let leftWidth = max(7, w(leftHeader) + 2)
+        let resetWidth = max(18, max(w(resetHeader), rows.map { w($0.reset) }.max() ?? 16) + 2)
+        let freshWidth = max(w(freshHeader), rows.map { w($0.fresh) }.max() ?? 9)
+        print(pad(agentHeader, agentWidth) + pad(windowHeader, windowWidth) + pad(barHeader, barWidth) + pad(leftHeader, leftWidth) + pad(resetHeader, resetWidth) + freshHeader)
+        print(String(repeating: "-", count: agentWidth + windowWidth + barWidth + leftWidth + resetWidth + freshWidth))
         for row in rows {
-            print(pad(row.agent, agentWidth) + pad(row.window, windowWidth) + pad(row.bar, 14) + pad(row.left, 7) + pad(row.reset, resetWidth) + row.fresh)
+            print(pad(row.agent, agentWidth) + pad(row.window, windowWidth) + pad(row.bar, barWidth) + pad(row.left, leftWidth) + pad(row.reset, resetWidth) + row.fresh)
         }
     }
 
@@ -393,7 +468,7 @@ struct QuotaPierMain {
         for agent in QuotaAgent.allCases {
             guard let list = byAgent[agent], !list.isEmpty else { continue }
             let tightest = list.min { ($0.remaining ?? 101) < ($1.remaining ?? 101) }!
-            let resetSuffix = tightest.menuResetClause.map { " (\(sanitizeTerminal($0.replacingOccurrences(of: "resets in ", with: ""))))" } ?? ""
+            let resetSuffix = tightest.resetDurationLabel.map { " (\(sanitizeTerminal($0)))" } ?? ""
             parts.append("\(agent.compactLabel):\(sanitizeTerminal(tightest.percentLabel))\(resetSuffix)")
         }
         return parts.joined(separator: " | ")
@@ -465,12 +540,7 @@ struct QuotaPierMain {
     }
 
     private static func pad(_ s: String, _ width: Int) -> String {
-        guard width > 0 else { return "" }
-        if s.count >= width {
-            guard width >= 2 else { return String(s.prefix(width)) }
-            return String(s.prefix(width - 2)) + "… "
-        }
-        return s + String(repeating: " ", count: width - s.count)
+        QuotaPierLocalization.pad(s, width)
     }
 
     private enum AllowedFlag: Hashable {
@@ -511,7 +581,7 @@ struct QuotaPierMain {
 
         func requireAllowed(_ flag: String, _ kind: AllowedFlag) {
             guard allowed.contains(kind) else {
-                failUsage("Unsupported option: \(flag)")
+                failUsage(QuotaPierLocalization.format("Unsupported option: %@", flag))
             }
         }
 
@@ -539,7 +609,7 @@ struct QuotaPierMain {
 
             func requireNoValue(_ flag: String) {
                 if inlineValue != nil {
-                    failUsage("Option \(flag) does not take a value")
+                    failUsage(QuotaPierLocalization.format("Option %@ does not take a value", flag))
                 }
             }
 
@@ -549,7 +619,7 @@ struct QuotaPierMain {
                     return inlineValue
                 }
                 guard i + 1 < args.count else {
-                    failUsage("Missing value for \(flag)")
+                    failUsage(QuotaPierLocalization.format("Missing value for %@", flag))
                 }
                 let v = args[i + 1]
                 i += 2
@@ -559,7 +629,7 @@ struct QuotaPierMain {
             func requireNonNegativeInt(_ flag: String) -> Int {
                 let raw = requireValue(flag)
                 guard let v = Int(raw), v >= 0 else {
-                    failUsage("Invalid non-negative integer for \(flag): \(raw)")
+                    failUsage(QuotaPierLocalization.format("Invalid non-negative integer for %@: %@", flag, raw))
                 }
                 return v
             }
@@ -569,21 +639,24 @@ struct QuotaPierMain {
                 requireNoValue(a)
                 o.help = true
                 i += 1
+            case "--lang":
+                let raw = requireValue(a)
+                applyLanguage(raw)
             case "--agent":
                 requireAllowed(a, .agent)
                 let raw = requireValue(a)
                 let parts = raw.split(separator: ",", omittingEmptySubsequences: false)
                     .map { $0.trimmingCharacters(in: .whitespaces).lowercased() }
                 guard !parts.isEmpty, parts.allSatisfy({ !$0.isEmpty }) else {
-                    failUsage("Invalid --agent list: \(raw)")
+                    failUsage(QuotaPierLocalization.format("Invalid --agent list: %@", raw))
                 }
                 let valid = supportedCLIAgents.map(\.rawValue).joined(separator: ", ")
                 for part in parts {
                     guard let agent = QuotaAgent(rawValue: part) else {
-                        failUsage("Unknown agent '\(part)'. Supported agents: \(valid)")
+                        failUsage(QuotaPierLocalization.format("Unknown agent '%@'. Supported agents: %@", part, valid))
                     }
                     guard supportedCLIAgents.contains(agent) else {
-                        failUsage("Agent '\(part)' has no local quota reader in quotapier. Supported agents: \(valid)")
+                        failUsage(QuotaPierLocalization.format("Agent '%@' has no local quota reader in quotapier. Supported agents: %@", part, valid))
                     }
                     if !o.agents.contains(agent) { o.agents.append(agent) }
                 }
@@ -622,12 +695,12 @@ struct QuotaPierMain {
             case "--store":
                 requireAllowed(a, .store)
                 let path = requireValue(a)
-                guard !path.isEmpty else { failUsage("Empty path for --store") }
+                guard !path.isEmpty else { failUsage(tr("Empty path for --store")) }
                 o.storePath = path
             case "--ledger":
                 requireAllowed(a, .ledger)
                 let path = requireValue(a)
-                guard !path.isEmpty else { failUsage("Empty path for --ledger") }
+                guard !path.isEmpty else { failUsage(tr("Empty path for --ledger")) }
                 o.ledgerPath = path
             case "--input":
                 requireAllowed(a, .input)
@@ -666,7 +739,7 @@ struct QuotaPierMain {
                 i += 1
             default:
                 if rawArg.hasPrefix("-") {
-                    failUsage("Unknown option: \(rawArg)")
+                    failUsage(QuotaPierLocalization.format("Unknown option: %@", rawArg))
                 }
                 o.positional.append(rawArg)
                 i += 1
@@ -702,42 +775,22 @@ struct QuotaPierMain {
             data.append(0x0A)
             writeStdout(data)
         } catch {
-            fputs("Error: failed to encode JSON: \(error.localizedDescription)\n", stderr)
+            fputs(QuotaPierLocalization.format("Error: failed to encode JSON: %@", error.localizedDescription) + "\n", stderr)
             exit(1)
         }
     }
 
     private static func failUsage(_ message: String) -> Never {
-        fputs("Error: \(message)\n\n", stderr)
-        fputs(usageText + "\n", stderr)
+        fputs(QuotaPierLocalization.format("Error: %@", message) + "\n\n", stderr)
+        fputs(usageText() + "\n", stderr)
         exit(2)
     }
 
-    private static let usageText = """
-    quotapier \(QuotaPierBuildInfo.version) — local multi-agent quota windows, resets, history, and API-rate pricing
-
-    USAGE:
-      quotapier [status] [--agent claude,codex,antigravity] [--antigravity | --cached-antigravity] [--compact | --json]
-          Read locally cached rate-limit windows across Claude Code, Codex, and Antigravity.
-          Zero API keys; zero cloud requests. Use --compact for tmux/zsh/statusline output.
-
-      quotapier demo [--compact | --json]
-          Preview realistic Claude Code, Codex, and Antigravity quota output offline.
-
-      quotapier history [--harvest] [--agent LIST] [--store PATH] [--json]
-          Show stored quota history sparklines (pass --harvest to backfill Codex rollouts).
-
-      quotapier check-alerts [--agent LIST] [--antigravity | --cached-antigravity] [--ledger PATH] [--dry-run] [--json]
-          Evaluate once-per-period low, exhausted, and reset notifications.
-
-      quotapier price [MODEL] [--input N] [--output N] [--cache-read N] [--cache-write N] [--cache-write-1h N]
-                      [--fast] [--batch] [--us] [--json]
-          Show API-rate pricing catalog or estimate one request's API-rate cost.
-
-      quotapier --version | --help
-    """
+    private static func usageText() -> String {
+        QuotaPierLocalization.format("cli.usage", QuotaPierBuildInfo.version)
+    }
 
     private static func printUsage() {
-        print(usageText)
+        print(usageText())
     }
 }

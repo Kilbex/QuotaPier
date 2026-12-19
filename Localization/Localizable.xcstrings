@@ -1,0 +1,5206 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "  Estimate : %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "  Estimate : %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "  估算费用：%@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "  估算費用：%@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "  試算     : %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "  추정 비용: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "  Estimado : %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "  Estimé   : %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "  Schätzung: %@"
+          }
+        }
+      }
+    },
+    "  Fast mode: input %@ · output %@ · cache read %@ · cache write 5m %@ / 1h %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "  Fast mode: input %@ · output %@ · cache read %@ · cache write 5m %@ / 1h %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "  快速模式：输入 %1$@ · 输出 %2$@ · 缓存读取 %3$@ · 缓存写入 5m %4$@ / 1h %5$@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "  快速模式：輸入 %1$@ · 輸出 %2$@ · 快取讀取 %3$@ · 快取寫入 5m %4$@ / 1h %5$@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "  高速     : 入力 %1$@ · 出力 %2$@ · キャッシュ読込 %3$@ · キャッシュ書込 5m %4$@ / 1h %5$@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "  고속 모드: 입력 %1$@ · 출력 %2$@ · 캐시 읽기 %3$@ · 캐시 쓰기 5m %4$@ / 1h %5$@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "  Rápido   : entrada %1$@ · salida %2$@ · lectura caché %3$@ · escritura caché 5m %4$@ / 1h %5$@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "  Rapide   : entrée %1$@ · sortie %2$@ · lecture cache %3$@ · écriture cache 5m %4$@ / 1h %5$@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "  Schnell  : Eingabe %1$@ · Ausgabe %2$@ · Cache-Lesen %3$@ · Cache-Schreiben 5m %4$@ / 1h %5$@"
+          }
+        }
+      }
+    },
+    "  Standard : input %@ · output %@ · cache read %@ · cache write 5m %@ / 1h %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "  Standard : input %@ · output %@ · cache read %@ · cache write 5m %@ / 1h %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "  标准模式：输入 %1$@ · 输出 %2$@ · 缓存读取 %3$@ · 缓存写入 5m %4$@ / 1h %5$@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "  標準模式：輸入 %1$@ · 輸出 %2$@ · 快取讀取 %3$@ · 快取寫入 5m %4$@ / 1h %5$@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "  標準     : 入力 %1$@ · 出力 %2$@ · キャッシュ読込 %3$@ · キャッシュ書込 5m %4$@ / 1h %5$@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "  표준     : 입력 %1$@ · 출력 %2$@ · 캐시 읽기 %3$@ · 캐시 쓰기 5m %4$@ / 1h %5$@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "  Estándar : entrada %1$@ · salida %2$@ · lectura caché %3$@ · escritura caché 5m %4$@ / 1h %5$@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "  Standard : entrée %1$@ · sortie %2$@ · lecture cache %3$@ · écriture cache 5m %4$@ / 1h %5$@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "  Standard : Eingabe %1$@ · Ausgabe %2$@ · Cache-Lesen %3$@ · Cache-Schreiben 5m %4$@ / 1h %5$@"
+          }
+        }
+      }
+    },
+    "%@ %@ window": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ %@ window"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ %2$@ 额度窗口"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ %2$@ 額度視窗"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ %2$@ 枠"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ %2$@ 한도 창"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ventana de %2$@ de %1$@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fenêtre %2$@ de %1$@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ %2$@-Fenster"
+          }
+        }
+      }
+    },
+    "%@ (table v%lld, USD per 1M tokens):": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ (table v%lld, USD per 1M tokens):"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@（价格表 v%2$lld，美元 / 百万 tokens）："
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@（價格表 v%2$lld，美元 / 百萬 tokens）："
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@（価格表 v%2$lld、100万トークンあたり USD）:"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ (가격표 v%2$lld, 100만 토큰당 USD):"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ (tabla v%2$lld, USD por 1M de tokens):"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ (barème v%2$lld, USD pour 1M de jetons) :"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ (Tabelle v%2$lld, USD pro 1 Mio. Tokens):"
+          }
+        }
+      }
+    },
+    "%@ is nearly used up": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ is nearly used up"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@即将耗尽"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@即將耗盡"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@がほぼ使い切られました"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@이(가) 거의 소진되었습니다"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ está casi agotada"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ est presque épuisée"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ist fast aufgebraucht"
+          }
+        }
+      }
+    },
+    "%@ is running low": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ is running low"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@余量偏低"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@餘量偏低"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@の残量が少なくなっています"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 잔여량이 부족합니다"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ se está agotando"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ est presque bas"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ wird knapp"
+          }
+        }
+      }
+    },
+    "%@ left": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ left"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "剩余 %@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "剩餘 %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "残り %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 남음"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ restante"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ restant"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ übrig"
+          }
+        }
+      }
+    },
+    "%@ left at last reading": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ left at last reading"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上次读数剩余 %@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上次讀數剩餘 %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "前回取得時は残り %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "마지막 기록 기준 %@ 남음"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ restante en la última lectura"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ restant lors du dernier relevé"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ übrig bei letztem Messwert"
+          }
+        }
+      }
+    },
+    "%@ limit reached": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ limit reached"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@已达上限"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@已達上限"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@の上限に達しました"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 한도에 도달함"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Límite de %@ alcanzado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limite de %@ atteinte"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@-Limit erreicht"
+          }
+        }
+      }
+    },
+    "%@: n/a (not in published price table v%lld)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: n/a (not in published price table v%lld)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@：暂无（不在已发布价格表 v%2$lld 中）"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@：暫無（不在已發布價格表 v%2$lld 中）"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: 該当なし（公開価格表 v%2$lld に未掲載）"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: 해당 없음 (게시된 가격표 v%2$lld에 없음)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: n/d (no figura en la tabla de precios publicada v%2$lld)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ : n/d (absent du barème publié v%2$lld)"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: k. A. (nicht in veröffentlichter Preistabelle v%2$lld)"
+          }
+        }
+      }
+    },
+    "%@: reset time reached": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: reset time reached"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@：已到重置时间"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@：已達重設時間"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: リセット時刻になりました"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: 초기화 시각에 도달함"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: hora de reinicio alcanzada"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ : heure de réinitialisation atteinte"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: Reset-Zeit erreicht"
+          }
+        }
+      }
+    },
+    "%@: spend control reached": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: spend control reached"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@：已触及消费上限"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@：已觸及消費上限"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: 利用上限に到達"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: 지출 한도에 도달함"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: límite de gasto alcanzado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ : plafond de dépenses atteint"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: Ausgabenlimit erreicht"
+          }
+        }
+      }
+    },
+    "AGENT": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AGENT"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "智能体"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "代理程式"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "エージェント"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "에이전트"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AGENTE"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AGENT"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AGENT"
+          }
+        }
+      }
+    },
+    "API-rate catalog (table v%lld, USD / 1M tokens)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API-rate catalog (table v%lld, USD / 1M tokens)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API 费率目录（价格表 v%lld，美元 / 百万 tokens）"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API 費率目錄（價格表 v%lld，美元 / 百萬 tokens）"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API 料金カタログ（価格表 v%lld、USD / 100万トークン）"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API 요금 카탈로그 (가격표 v%lld, USD / 100만 토큰)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Catálogo de tarifas API (tabla v%lld, USD / 1M de tokens)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Catalogue des tarifs API (barème v%lld, USD / 1M de jetons)"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API-Preiskatalog (Tabelle v%lld, USD / 1 Mio. Tokens)"
+          }
+        }
+      }
+    },
+    "Agent '%@' has no local quota reader in quotapier. Supported agents: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agent '%@' has no local quota reader in quotapier. Supported agents: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "智能体“%1$@”在 quotapier 中没有本地额度读取器。支持的智能体：%2$@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "代理程式「%1$@」在 quotapier 中沒有本機額度讀取器。支援的代理程式：%2$@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "エージェント '%1$@' には quotapier のローカルクォータリーダーがありません。対応エージェント: %2$@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "에이전트 '%1$@'에는 quotapier 로컬 할당량 리더가 없습니다. 지원 에이전트: %2$@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El agente '%1$@' no tiene lector de cuotas local en quotapier. Agentes compatibles: %2$@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'agent « %1$@ » n'a pas de lecteur de quota local dans quotapier. Agents pris en charge : %2$@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Agent „%1$@“ hat keinen lokalen Kontingentleser in quotapier. Unterstützte Agenten: %2$@"
+          }
+        }
+      }
+    },
+    "Antigravity took too long to reply. Try checking again.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antigravity took too long to reply. Try checking again."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antigravity 响应超时，请稍后重试。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antigravity 回應逾時，請稍後再試。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antigravity からの応答がタイムアウトしました。もう一度お試しください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antigravity 응답 시간이 초과되었습니다. 다시 확인해 보세요."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antigravity tardó demasiado en responder. Intente comprobar de nuevo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antigravity a mis trop de temps à répondre. Réessayez."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antigravity hat zu lange nicht geantwortet. Bitte versuchen Sie es erneut."
+          }
+        }
+      }
+    },
+    "As %@ reported at %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "As %@ reported at %@."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "数据来自 %1$@ 于 %2$@ 的记录。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "資料來自 %1$@ 於 %2$@ 的記錄。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$@ 時点の %1$@ の報告値。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$@ 기준 %1$@ 보고."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Según lo informado por %1$@ a las %2$@."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selon le relevé de %1$@ à %2$@."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laut Meldung von %1$@ um %2$@."
+          }
+        }
+      }
+    },
+    "As %@ reported.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "As %@ reported."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "数据来自 %@ 本地记录。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "資料來自 %@ 本機記錄。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ の報告値。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 보고 기준."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Según lo informado por %@."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selon le relevé de %@."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laut Meldung von %@."
+          }
+        }
+      }
+    },
+    "Awaiting update": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Awaiting update"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "等待更新"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "等待更新"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更新待ち"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "업데이트 대기 중"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esperando actualización"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En attente de mise à jour"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warten auf Aktualisierung"
+          }
+        }
+      }
+    },
+    "BAR": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BAR"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "进度"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "進度"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用バー"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "막대"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BARRA"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BARRE"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BALKEN"
+          }
+        }
+      }
+    },
+    "CACHE R": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CACHE R"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "缓存读"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "快取讀"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "キャッシュ読"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "캐시 읽기"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CACHÉ L"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CACHE L"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CACHE L"
+          }
+        }
+      }
+    },
+    "Cache time is in the future": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cache time is in the future"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "缓存时间晚于当前时间"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "快取時間晚於目前時間"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "キャッシュ時刻が未来になっています"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "캐시 시간이 미래로 기록됨"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La hora de caché está en el futuro"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'heure du cache est dans le futur"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cache-Zeit liegt in der Zukunft"
+          }
+        }
+      }
+    },
+    "Cache time not recorded": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cache time not recorded"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未记录缓存时间"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未記錄快取時間"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "キャッシュ時刻の記録なし"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "캐시 시간 기록 없음"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hora de caché no registrada"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heure du cache non enregistrée"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cache-Zeit nicht aufgezeichnet"
+          }
+        }
+      }
+    },
+    "Cache time unavailable": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cache time unavailable"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "缓存时间不可用"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "快取時間不可用"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "キャッシュ時刻は不明"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "캐시 시간을 알 수 없음"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hora de caché no disponible"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heure du cache indisponible"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cache-Zeit nicht verfügbar"
+          }
+        }
+      }
+    },
+    "Cached %@ ago": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cached %@ ago"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@前缓存"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@前快取"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@前にキャッシュ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 전 캐시됨"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En caché hace %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mis en cache il y a %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vor %@ zwischengespeichert"
+          }
+        }
+      }
+    },
+    "Cached just now": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cached just now"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "刚刚缓存"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "剛剛快取"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "たった今キャッシュ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "방금 캐시됨"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En caché ahora mismo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mis en cache à l'instant"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gerade eben zwischengespeichert"
+          }
+        }
+      }
+    },
+    "Checking quota here requires agy %@ or later. You can also open Antigravity Settings → Usage.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checking quota here requires agy %@ or later. You can also open Antigravity Settings → Usage."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在此查看额度需要 agy %@ 或更高版本。您也可以打开 Antigravity 设置 → 使用量。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在此檢視額度需要 agy %@ 或更高版本。您也可以開啟 Antigravity 設定 → 使用量。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ここでクォータを確認するには agy %@ 以降が必要です。Antigravity の「設定 → 使用量」からも確認できます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "여기에서 할당량을 확인하려면 agy %@ 이상이 필요합니다. Antigravity 설정 → 사용량에서도 확인할 수 있습니다."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comprobar la cuota aquí requiere agy %@ o posterior. También puede abrir Antigravity Configuración → Uso."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifier le quota ici nécessite agy %@ ou version ultérieure. Vous pouvez aussi ouvrir Antigravity Réglages → Utilisation."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zum Prüfen des Kontingents wird agy %@ oder neuer benötigt. Sie können auch Antigravity Einstellungen → Nutzung öffnen."
+          }
+        }
+      }
+    },
+    "Empty path for --ledger": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empty path for --ledger"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "--ledger 路径不能为空"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "--ledger 路徑不可為空"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "--ledger のパスが空です"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "--ledger 경로가 비어 있습니다"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ruta vacía para --ledger"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chemin vide pour --ledger"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leerer Pfad für --ledger"
+          }
+        }
+      }
+    },
+    "Empty path for --store": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empty path for --store"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "--store 路径不能为空"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "--store 路徑不可為空"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "--store のパスが空です"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "--store 경로가 비어 있습니다"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ruta vacía para --store"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chemin vide pour --store"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leerer Pfad für --store"
+          }
+        }
+      }
+    },
+    "Error: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Error: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "错误：%@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "錯誤：%@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "エラー: %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "오류: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Error: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erreur : %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fehler: %@"
+          }
+        }
+      }
+    },
+    "Error: failed to encode JSON: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Error: failed to encode JSON: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "错误：JSON 编码失败：%@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "錯誤：JSON 編碼失敗：%@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "エラー: JSON のエンコードに失敗しました: %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "오류: JSON 인코딩 실패: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Error: no se pudo codificar el JSON: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erreur : impossible d'encoder le JSON : %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fehler: JSON-Codierung fehlgeschlagen: %@"
+          }
+        }
+      }
+    },
+    "Error: failed to save alert ledger: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Error: failed to save alert ledger: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "错误：保存提醒账本失败：%@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "錯誤：儲存提醒帳本失敗：%@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "エラー: アラート台帳の保存に失敗しました: %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "오류: 알림 원장 저장 실패: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Error: no se pudo guardar el registro de alertas: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erreur : impossible d'enregistrer le journal des alertes : %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fehler: Warnungsprotokoll konnte nicht gespeichert werden: %@"
+          }
+        }
+      }
+    },
+    "Error: failed to save quota history: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Error: failed to save quota history: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "错误：保存额度历史失败：%@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "錯誤：儲存額度歷史失敗：%@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "エラー: クォータ履歴の保存に失敗しました: %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "오류: 할당량 기록 저장 실패: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Error: no se pudo guardar el historial de cuotas: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erreur : impossible d'enregistrer l'historique des quotas : %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fehler: Kontingentverlauf konnte nicht gespeichert werden: %@"
+          }
+        }
+      }
+    },
+    "Expired (dropped): %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expired (dropped): %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已过期（已忽略）：%@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已過期（已忽略）：%@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "期限切れ（除外）: %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "만료됨(제외): %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vencidas (descartadas): %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expirées (ignorées) : %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abgelaufen (verworfen): %@"
+          }
+        }
+      }
+    },
+    "Expired cached windows: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expired cached windows: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已过期的缓存窗口：%@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已過期的快取視窗：%@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "期限切れのキャッシュ枠: %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "만료된 캐시 창: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ventanas en caché vencidas: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fenêtres en cache expirées : %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abgelaufene zwischengespeicherte Fenster: %@"
+          }
+        }
+      }
+    },
+    "FAST IN/OUT": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FAST IN/OUT"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "快速 输入/输出"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "快速 輸入/輸出"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "高速 入力/出力"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "고속 입력/출력"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RÁPIDO E/S"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RAPIDE E/S"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SCHNELL EIN/AUS"
+          }
+        }
+      }
+    },
+    "FRESHNESS": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FRESHNESS"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新鲜度"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新鮮度"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "鮮度"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "갱신 시점"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ACTUALIDAD"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FRAÎCHEUR"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AKTUALITÄT"
+          }
+        }
+      }
+    },
+    "INPUT": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "INPUT"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "输入"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "輸入"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "入力"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "입력"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ENTRADA"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ENTRÉE"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "EINGABE"
+          }
+        }
+      }
+    },
+    "Invalid --agent list: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invalid --agent list: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无效的 --agent 列表：%@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無效的 --agent 清單：%@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無効な --agent リスト: %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "잘못된 --agent 목록: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lista de --agent no válida: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liste --agent non valide : %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ungültige --agent-Liste: %@"
+          }
+        }
+      }
+    },
+    "Invalid non-negative integer for %@: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invalid non-negative integer for %@: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ 的非负整数无效：%2$@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ 的非負整數無效：%2$@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ に無効な 0 以上の整数が指定されました: %2$@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@에 잘못된 음이 아닌 정수가 지정됨: %2$@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entero no negativo no válido para %1$@: %2$@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entier non négatif non valide pour %1$@ : %2$@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ungültige nicht-negative Ganzzahl für %1$@: %2$@"
+          }
+        }
+      }
+    },
+    "LATEST": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LATEST"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最新"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最新"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最新"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "최신"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ÚLTIMO"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DERNIER"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AKTUELL"
+          }
+        }
+      }
+    },
+    "LEFT": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LEFT"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "剩余"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "剩餘"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "残り"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "남음"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "REST."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RESTE"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "REST"
+          }
+        }
+      }
+    },
+    "MODEL": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MODEL"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "模型"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "模型"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "モデル"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "모델"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MODELO"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MODÈLE"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MODELL"
+          }
+        }
+      }
+    },
+    "Missing value for %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Missing value for %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选项 %@ 缺少参数值"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "選項 %@ 缺少參數值"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ の値が不足しています"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@의 값이 누락되었습니다"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Falta el valor para %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valeur manquante pour %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fehlender Wert für %@"
+          }
+        }
+      }
+    },
+    "No local quota windows found.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No local quota windows found."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未找到本地额度窗口。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "找不到本機額度視窗。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ローカルのクォータ枠は見つかりませんでした。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "로컬 할당량 창을 찾지 못했습니다."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se encontraron ventanas de cuota locales."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune fenêtre de quota locale trouvée."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine lokalen Kontingentfenster gefunden."
+          }
+        }
+      }
+    },
+    "No new quota alerts.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No new quota alerts."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有新的额度提醒。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "沒有新的額度提醒。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新しいクォータアラートはありません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "새로운 할당량 알림이 없습니다."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hay nuevas alertas de cuota."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune nouvelle alerte de quota."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine neuen Kontingentwarnungen."
+          }
+        }
+      }
+    },
+    "No quota history samples recorded yet. Pass `--harvest` to backfill from local Codex rollouts and current Claude cache.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No quota history samples recorded yet. Pass `--harvest` to backfill from local Codex rollouts and current Claude cache."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "尚无额度历史样本。传入 `--harvest` 可从本地 Codex 记录与当前 Claude 缓存回填数据。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "尚無額度歷史樣本。傳入 `--harvest` 可從本機 Codex 記錄與目前 Claude 快取回填資料。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "クォータ履歴のサンプルはまだ記録されていません。`--harvest` を渡すとローカルの Codex ロールアウトと現在の Claude キャッシュから補完できます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "아직 기록된 할당량 기록 샘플이 없습니다. `--harvest`를 전달해 로컬 Codex 롤아웃과 현재 Claude 캐시에서 채워 넣으세요."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aún no se han registrado muestras del historial de cuotas. Pase `--harvest` para recopilar datos de los registros locales de Codex y la caché actual de Claude."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun échantillon d'historique de quota enregistré pour le moment. Passez `--harvest` pour collecter depuis les journaux locaux Codex et le cache Claude actuel."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch keine Kontingentverlaufsproben aufgezeichnet. Übergeben Sie `--harvest`, um lokale Codex-Rollouts und den aktuellen Claude-Cache einzulesen."
+          }
+        }
+      }
+    },
+    "OUTPUT": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OUTPUT"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "输出"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "輸出"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "出力"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "출력"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SALIDA"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SORTIE"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AUSGABE"
+          }
+        }
+      }
+    },
+    "Option %@ does not take a value": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Option %@ does not take a value"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选项 %@ 不接受参数值"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "選項 %@ 不接受參數值"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "オプション %@ は値を取りません"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "옵션 %@은(는) 값을 받지 않습니다"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La opción %@ no admite ningún valor"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'option %@ n'accepte pas de valeur"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Option %@ nimmt keinen Wert entgegen"
+          }
+        }
+      }
+    },
+    "Options --antigravity and --cached-antigravity cannot be used together.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Options --antigravity and --cached-antigravity cannot be used together."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选项 --antigravity 与 --cached-antigravity 不能同时使用。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "選項 --antigravity 與 --cached-antigravity 無法同時使用。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "--antigravity と --cached-antigravity は同時に指定できません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "--antigravity와 --cached-antigravity 옵션은 함께 사용할 수 없습니다."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las opciones --antigravity y --cached-antigravity no se pueden usar juntas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les options --antigravity et --cached-antigravity ne peuvent pas être utilisées ensemble."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Optionen --antigravity und --cached-antigravity können nicht zusammen verwendet werden."
+          }
+        }
+      }
+    },
+    "Options --compact and --json cannot be used together.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Options --compact and --json cannot be used together."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选项 --compact 与 --json 不能同时使用。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "選項 --compact 與 --json 無法同時使用。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "--compact と --json は同時に指定できません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "--compact와 --json 옵션은 함께 사용할 수 없습니다."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las opciones --compact y --json no se pueden usar juntas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les options --compact et --json ne peuvent pas être utilisées ensemble."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Optionen --compact und --json können nicht zusammen verwendet werden."
+          }
+        }
+      }
+    },
+    "Options --fast and --batch cannot be used together.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Options --fast and --batch cannot be used together."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选项 --fast 与 --batch 不能同时使用。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "選項 --fast 與 --batch 無法同時使用。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "--fast と --batch は同時に指定できません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "--fast와 --batch 옵션은 함께 사용할 수 없습니다."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las opciones --fast y --batch no se pueden usar juntas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les options --fast et --batch ne peuvent pas être utilisées ensemble."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Optionen --fast und --batch können nicht zusammen verwendet werden."
+          }
+        }
+      }
+    },
+    "Path for --ledger is a directory, expected a file path: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Path for --ledger is a directory, expected a file path: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "--ledger 指定的路径是一个目录，需要文件路径：%@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "--ledger 指定的路徑是目錄，需要檔案路徑：%@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "--ledger のパスはディレクトリです。ファイルパスを指定してください: %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "--ledger 경로가 디렉터리입니다. 파일 경로를 지정하세요: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La ruta de --ledger es un directorio; se esperaba una ruta de archivo: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le chemin pour --ledger est un répertoire, un chemin de fichier est attendu : %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Pfad für --ledger ist ein Verzeichnis, erwartet wird ein Dateipfad: %@"
+          }
+        }
+      }
+    },
+    "Path for --store is a directory, expected a file path: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Path for --store is a directory, expected a file path: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "--store 指定的路径是一个目录，需要文件路径：%@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "--store 指定的路徑是目錄，需要檔案路徑：%@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "--store のパスはディレクトリです。ファイルパスを指定してください: %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "--store 경로가 디렉터리입니다. 파일 경로를 지정하세요: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La ruta de --store es un directorio; se esperaba una ruta de archivo: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le chemin pour --store est un répertoire, un chemin de fichier est attendu : %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Pfad für --store ist ein Verzeichnis, erwartet wird ein Dateipfad: %@"
+          }
+        }
+      }
+    },
+    "QuotaPier %@ — offline demo (reads no user files)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QuotaPier %@ — offline demo (reads no user files)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QuotaPier %@ — 离线演示（不读取任何用户文件）"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QuotaPier %@ — 離線示範（不讀取任何使用者檔案）"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QuotaPier %@ — オフラインデモ（ユーザーファイルは読み取りません）"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QuotaPier %@ — 오프라인 데모 (사용자 파일을 읽지 않음)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QuotaPier %@ — demostración sin conexión (no lee archivos del usuario)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QuotaPier %@ — démo hors ligne (ne lit aucun fichier utilisateur)"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QuotaPier %@ — Offline-Demo (liest keine Benutzerdateien)"
+          }
+        }
+      }
+    },
+    "RESET": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RESET"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重置"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重設"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "リセット"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "초기화"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "REINICIO"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RÉINIT."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RESET"
+          }
+        }
+      }
+    },
+    "Reset passed · awaiting update": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset passed · awaiting update"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已过重置时间 · 等待更新"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已過重設時間 · 等待更新"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "リセット時刻経過・更新待ち"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "초기화 시각 경과 · 업데이트 대기 중"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reinicio pasado · esperando actualización"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réinitialisation passée · en attente de mise à jour"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset vorbei · Warten auf Aktualisierung"
+          }
+        }
+      }
+    },
+    "Reset time not recorded": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset time not recorded"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未记录重置时间"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未記錄重設時間"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "リセット時刻の記録なし"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "초기화 시간 기록 없음"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hora de reinicio no registrada"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heure de réinitialisation non enregistrée"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset-Zeit nicht aufgezeichnet"
+          }
+        }
+      }
+    },
+    "Reset time unavailable": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset time unavailable"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重置时间不可用"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重設時間不可用"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "リセット時刻は不明"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "초기화 시간을 알 수 없음"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hora de reinicio no disponible"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heure de réinitialisation indisponible"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset-Zeit nicht verfügbar"
+          }
+        }
+      }
+    },
+    "Resets in %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resets in %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@后重置"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@後重設"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@後にリセット"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 후 초기화"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se reinicia en %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réinitialisation dans %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset in %@"
+          }
+        }
+      }
+    },
+    "SAMPLES": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SAMPLES"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "样本数"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "樣本數"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "件数"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "샘플"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MUESTRAS"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ÉCHANT."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PROBEN"
+          }
+        }
+      }
+    },
+    "Sample API-rate estimate (claude-opus-5-5, 50K in / 8K out / 250K cache read / 20K cache write): %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sample API-rate estimate (claude-opus-5-5, 50K in / 8K out / 250K cache read / 20K cache write): %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API 费率估算示例（claude-opus-5-5，输入 50K / 输出 8K / 缓存读取 250K / 缓存写入 20K）：%@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API 費率估算範例（claude-opus-5-5，輸入 50K / 輸出 8K / 快取讀取 250K / 快取寫入 20K）：%@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API 料金の試算例（claude-opus-5-5、入力 50K / 出力 8K / キャッシュ読込 250K / キャッシュ書込 20K）: %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API 요금 추정 예시 (claude-opus-5-5, 입력 50K / 출력 8K / 캐시 읽기 250K / 캐시 쓰기 20K): %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estimación de tarifa API de ejemplo (claude-opus-5-5, 50K entrada / 8K salida / 250K lectura caché / 20K escritura caché): %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estimation tarifaire API exemple (claude-opus-5-5, 50K entrée / 8K sortie / 250K lecture cache / 20K écriture cache) : %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beispiel-API-Kostenschätzung (claude-opus-5-5, 50K Eingabe / 8K Ausgabe / 250K Cache-Lesen / 20K Cache-Schreiben): %@"
+          }
+        }
+      }
+    },
+    "Specify a MODEL when using token or service-tier options.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Specify a MODEL when using token or service-tier options."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用 Token 或服务等级选项时，请指定 MODEL。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用 Token 或服務等級選項時，請指定 MODEL。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "トークン数やサービス層オプションを使用する場合は MODEL を指定してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "토큰 또는 서비스 등급 옵션을 사용할 때는 MODEL을 지정하세요."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Especifique un MODEL al usar opciones de tokens o nivel de servicio."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indiquez un MODEL lors de l'utilisation d'options de jetons ou de niveau de service."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geben Sie ein MODEL an, wenn Sie Token- oder Service-Tier-Optionen verwenden."
+          }
+        }
+      }
+    },
+    "Specify at least one token count (--input, --output, --cache-read, --cache-write, --cache-write-1h) when using --fast, --batch, or --us.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Specify at least one token count (--input, --output, --cache-read, --cache-write, --cache-write-1h) when using --fast, --batch, or --us."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用 --fast、--batch 或 --us 时，请至少指定一个 Token 数量（--input、--output、--cache-read、--cache-write、--cache-write-1h）。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用 --fast、--batch 或 --us 時，請至少指定一個 Token 數量（--input、--output、--cache-read、--cache-write、--cache-write-1h）。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "--fast、--batch、--us を使用する場合は、少なくとも 1 つのトークン数（--input、--output、--cache-read、--cache-write、--cache-write-1h）を指定してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "--fast, --batch 또는 --us를 사용할 때는 최소 하나의 토큰 수(--input, --output, --cache-read, --cache-write, --cache-write-1h)를 지정하세요."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Especifique al menos un recuento de tokens (--input, --output, --cache-read, --cache-write, --cache-write-1h) al usar --fast, --batch o --us."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indiquez au moins un nombre de jetons (--input, --output, --cache-read, --cache-write, --cache-write-1h) avec --fast, --batch ou --us."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geben Sie mindestens eine Token-Anzahl (--input, --output, --cache-read, --cache-write, --cache-write-1h) an, wenn Sie --fast, --batch oder --us verwenden."
+          }
+        }
+      }
+    },
+    "TREND": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TREND"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "趋势"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "趨勢"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "推移"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "추세"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TENDENCIA"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TENDANCE"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TREND"
+          }
+        }
+      }
+    },
+    "The reset time %@ published has come. A reading at %@ had this window %lld%% spent; check current usage in %@. %@ updates when the agent writes a new local reading.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The reset time %@ published has come. A reading at %@ had this window %lld%% spent; check current usage in %@. %@ updates when the agent writes a new local reading."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ 公布的重置时间已到。%2$@ 的读数显示该窗口已使用 %3$lld%%；请在 %4$@ 中查看当前余量。智能体写入新的本地读数后，%5$@ 会自动更新。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ 公布的重設時間已到。%2$@ 的讀數顯示此視窗已使用 %3$lld%%；請在 %4$@ 中檢視目前餘量。代理程式寫入新的本機讀數後，%5$@ 會自動更新。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ が公開していたリセット時刻になりました。%2$@ 時点の記録ではこの枠は %3$lld%% 使用済みでした。現在の利用状況は %4$@ で確認してください。エージェントが新しいローカル記録を書き込むと %5$@ が更新されます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@에서 게시한 초기화 시각이 되었습니다. %2$@ 기록 기준으로 이 창은 %3$lld%% 사용되었습니다. 현재 사용량은 %4$@에서 확인하세요. 에이전트가 새 로컬 기록을 저장하면 %5$@가 업데이트됩니다."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ha llegado la hora de reinicio publicada por %1$@. Una lectura a las %2$@ mostraba un %3$lld%% consumido en esta ventana; compruebe el uso actual en %4$@. %5$@ se actualiza cuando el agente escribe una nueva lectura local."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'heure de réinitialisation publiée par %1$@ est arrivée. Un relevé à %2$@ indiquait %3$lld%% utilisés sur cette fenêtre ; vérifiez l'utilisation actuelle dans %4$@. %5$@ se met à jour dès que l'agent écrit un nouveau relevé local."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die von %1$@ veröffentlichte Reset-Zeit ist erreicht. Ein Messwert um %2$@ zeigte %3$lld%% Verbrauch in diesem Fenster; prüfen Sie die aktuelle Nutzung in %4$@. %5$@ aktualisiert sich, sobald der Agent einen neuen lokalen Messwert schreibt."
+          }
+        }
+      }
+    },
+    "The reset time %@ published has come. A reading had this window %lld%% spent; check current usage in %@. %@ updates when the agent writes a new local reading.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The reset time %@ published has come. A reading had this window %lld%% spent; check current usage in %@. %@ updates when the agent writes a new local reading."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ 公布的重置时间已到。此前的读数显示该窗口已使用 %2$lld%%；请在 %3$@ 中查看当前余量。智能体写入新的本地读数后，%4$@ 会自动更新。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ 公布的重設時間已到。先前的讀數顯示此視窗已使用 %2$lld%%；請在 %3$@ 中檢視目前餘量。代理程式寫入新的本機讀數後，%4$@ 會自動更新。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ が公開していたリセット時刻になりました。以前の記録ではこの枠は %2$lld%% 使用済みでした。現在の利用状況は %3$@ で確認してください。エージェントが新しいローカル記録を書き込むと %4$@ が更新されます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@에서 게시한 초기화 시각이 되었습니다. 이전 기록 기준으로 이 창은 %2$lld%% 사용되었습니다. 현재 사용량은 %3$@에서 확인하세요. 에이전트가 새 로컬 기록을 저장하면 %4$@가 업데이트됩니다."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ha llegado la hora de reinicio publicada por %1$@. Una lectura mostraba un %2$lld%% consumido en esta ventana; compruebe el uso actual en %3$@. %4$@ se actualiza cuando el agente escribe una nueva lectura local."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'heure de réinitialisation publiée par %1$@ est arrivée. Un relevé indiquait %2$lld%% utilisés sur cette fenêtre ; vérifiez l'utilisation actuelle dans %3$@. %4$@ se met à jour dès que l'agent écrit un nouveau relevé local."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die von %1$@ veröffentlichte Reset-Zeit ist erreicht. Ein Messwert zeigte %2$lld%% Verbrauch in diesem Fenster; prüfen Sie die aktuelle Nutzung in %3$@. %4$@ aktualisiert sich, sobald der Agent einen neuen lokalen Messwert schreibt."
+          }
+        }
+      }
+    },
+    "Tip: run `quotapier demo` for an offline preview, or pass `--antigravity` to query `agy /usage`.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tip: run `quotapier demo` for an offline preview, or pass `--antigravity` to query `agy /usage`."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "提示：运行 `quotapier demo` 查看离线预览，或传入 `--antigravity` 调用 `agy /usage` 查询。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "提示：執行 `quotapier demo` 檢視離線預覽，或傳入 `--antigravity` 呼叫 `agy /usage` 查詢。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ヒント: オフラインプレビューには `quotapier demo` を実行するか、`--antigravity` を渡して `agy /usage` を照会してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "팁: 오프라인 미리보기는 `quotapier demo`를 실행하거나 `--antigravity`로 `agy /usage`를 조회하세요."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Consejo: ejecute `quotapier demo` para una vista previa sin conexión o pase `--antigravity` para consultar `agy /usage`."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Astuce : exécutez `quotapier demo` pour un aperçu hors ligne, ou passez `--antigravity` pour interroger `agy /usage`."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tipp: Führen Sie `quotapier demo` für eine Offline-Vorschau aus oder übergeben Sie `--antigravity`, um `agy /usage` abzufragen."
+          }
+        }
+      }
+    },
+    "Triggered alerts:": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Triggered alerts:"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已触发提醒："
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已觸發提醒："
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "発生したアラート:"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "발생한 알림:"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alertas activadas:"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alertes déclenchées :"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ausgelöste Warnungen:"
+          }
+        }
+      }
+    },
+    "Unexpected argument for check-alerts: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unexpected argument for check-alerts: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "check-alerts 命令收到意外参数：%@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "check-alerts 命令收到非預期參數：%@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "check-alerts に対する予期しない引数: %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "check-alerts에 대한 예기치 않은 인수: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Argumento inesperado para check-alerts: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Argument inattendu pour check-alerts : %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unerwartetes Argument für check-alerts: %@"
+          }
+        }
+      }
+    },
+    "Unexpected argument for demo: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unexpected argument for demo: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "demo 命令收到意外参数：%@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "demo 命令收到非預期參數：%@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "demo に対する予期しない引数: %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "demo에 대한 예기치 않은 인수: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Argumento inesperado para demo: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Argument inattendu pour demo : %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unerwartetes Argument für demo: %@"
+          }
+        }
+      }
+    },
+    "Unexpected argument for history: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unexpected argument for history: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "history 命令收到意外参数：%@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "history 命令收到非預期參數：%@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "history に対する予期しない引数: %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "history에 대한 예기치 않은 인수: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Argumento inesperado para history: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Argument inattendu pour history : %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unerwartetes Argument für history: %@"
+          }
+        }
+      }
+    },
+    "Unexpected argument for status: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unexpected argument for status: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "status 命令收到意外参数：%@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "status 命令收到非預期參數：%@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "status に対する予期しない引数: %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "status에 대한 예기치 않은 인수: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Argumento inesperado para status: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Argument inattendu pour status : %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unerwartetes Argument für status: %@"
+          }
+        }
+      }
+    },
+    "Unexpected extra argument for price: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unexpected extra argument for price: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "price 命令收到多余参数：%@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "price 命令收到多餘參數：%@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "price に対する余分な引数: %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "price에 대한 불필요한 추가 인수: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Argumento adicional inesperado para price: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Argument supplémentaire inattendu pour price : %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unerwartetes zusätzliches Argument für price: %@"
+          }
+        }
+      }
+    },
+    "Unknown agent '%@'. Supported agents: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unknown agent '%@'. Supported agents: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未知智能体“%1$@”。支持的智能体：%2$@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未知代理程式「%1$@」。支援的代理程式：%2$@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不明なエージェント '%1$@' です。対応エージェント: %2$@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "알 수 없는 에이전트 '%1$@'입니다. 지원 에이전트: %2$@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agente desconocido '%1$@'. Agentes compatibles: %2$@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agent inconnu « %1$@ ». Agents pris en charge : %2$@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unbekannter Agent „%1$@“. Unterstützte Agenten: %2$@"
+          }
+        }
+      }
+    },
+    "Unknown command: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unknown command: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未知命令：%@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未知命令：%@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不明なコマンド: %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "알 수 없는 명령: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comando desconocido: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Commande inconnue : %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unbekannter Befehl: %@"
+          }
+        }
+      }
+    },
+    "Unknown language '%@'. Supported languages: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unknown language '%@'. Supported languages: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未知语言“%1$@”。支持的语言：%2$@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未知語言「%1$@」。支援的語言：%2$@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不明な言語 '%1$@' です。対応言語: %2$@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "알 수 없는 언어 '%1$@'입니다. 지원 언어: %2$@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Idioma desconocido '%1$@'. Idiomas compatibles: %2$@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Langue inconnue « %1$@ ». Langues prises en charge : %2$@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unbekannte Sprache „%1$@“. Unterstützte Sprachen: %2$@"
+          }
+        }
+      }
+    },
+    "Unknown option: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unknown option: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未知选项：%@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未知選項：%@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不明なオプション: %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "알 수 없는 옵션: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opción desconocida: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Option inconnue : %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unbekannte Option: %@"
+          }
+        }
+      }
+    },
+    "Unsupported option: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unsupported option: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不支持的选项：%@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不支援的選項：%@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "非対応のオプション: %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "지원하지 않는 옵션: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opción no compatible: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Option non prise en charge : %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicht unterstützte Option: %@"
+          }
+        }
+      }
+    },
+    "WINDOW": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WINDOW"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "窗口"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "視窗"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "枠"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "창"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VENTANA"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FENÊTRE"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FENSTER"
+          }
+        }
+      }
+    },
+    "Warning: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warning: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "警告：%@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "警告：%@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "警告: %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "경고: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Advertencia: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avertissement : %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warnung: %@"
+          }
+        }
+      }
+    },
+    "Warning: 'agy' CLI not found in PATH; using cached Antigravity quota if available.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warning: 'agy' CLI not found in PATH; using cached Antigravity quota if available."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "警告：在 PATH 中未找到 'agy' CLI；如有缓存则使用已缓存的 Antigravity 额度。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "警告：在 PATH 中找不到 'agy' CLI；如有快取則使用已快取的 Antigravity 額度。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "警告: PATH に 'agy' CLI が見つかりません。キャッシュがあれば Antigravity のクォータを使用します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "경고: PATH에서 'agy' CLI를 찾지 못했습니다. 캐시된 Antigravity 할당량이 있으면 사용합니다."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Advertencia: no se encontró la CLI 'agy' en PATH; se usará la cuota en caché de Antigravity si está disponible."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avertissement : CLI 'agy' introuvable dans PATH ; utilisation du quota Antigravity en cache si disponible."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warnung: 'agy'-CLI nicht im PATH gefunden; falls vorhanden, wird das zwischengespeicherte Antigravity-Kontingent verwendet."
+          }
+        }
+      }
+    },
+    "Warning: Antigravity quota check failed: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warning: Antigravity quota check failed: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "警告：Antigravity 额度查询失败：%@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "警告：Antigravity 額度查詢失敗：%@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "警告: Antigravity のクォータ確認に失敗しました: %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "경고: Antigravity 할당량 확인 실패: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Advertencia: falló la comprobación de cuota de Antigravity: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avertissement : échec de la vérification du quota Antigravity : %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warnung: Antigravity-Kontingentprüfung fehlgeschlagen: %@"
+          }
+        }
+      }
+    },
+    "Warning: could not save Antigravity quota cache: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warning: could not save Antigravity quota cache: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "警告：无法保存 Antigravity 额度缓存：%@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "警告：無法儲存 Antigravity 額度快取：%@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "警告: Antigravity クォータキャッシュを保存できませんでした: %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "경고: Antigravity 할당량 캐시를 저장하지 못했습니다: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Advertencia: no se pudo guardar la caché de cuota de Antigravity: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avertissement : impossible d'enregistrer le cache de quota Antigravity : %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warnung: Antigravity-Kontingent-Cache konnte nicht gespeichert werden: %@"
+          }
+        }
+      }
+    },
+    "[CANCELLED] %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[CANCELLED] %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[已取消] %@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[已取消] %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[キャンセル済み] %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[취소됨] %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[CANCELADA] %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[ANNULÉE] %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[ABGEBROCHEN] %@"
+          }
+        }
+      }
+    },
+    "[RESET SCHEDULED] %@ at %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[RESET SCHEDULED] %@ at %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[已预约重置提醒] %1$@ 于 %2$@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[已預約重設提醒] %1$@ 於 %2$@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[リセット通知予約済み] %1$@ (%2$@)"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[초기화 알림 예약됨] %1$@ (%2$@)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[REINICIO PROGRAMADO] %1$@ a las %2$@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[RÉINITIALISATION PLANIFIÉE] %1$@ à %2$@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[RESET GEPLANT] %1$@ um %2$@"
+          }
+        }
+      }
+    },
+    "agy couldn’t get account quota. Open /usage in agy to check your sign-in and plan.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "agy couldn’t get account quota. Open /usage in agy to check your sign-in and plan."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "agy 无法获取账号额度。请在 agy 中运行 /usage 检查登录状态和订阅方案。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "agy 無法取得帳號額度。請在 agy 中執行 /usage 檢查登入狀態與方案。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "agy でアカウントのクォータを取得できませんでした。agy で /usage を開いてサインイン状態とプランを確認してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "agy에서 계정 할당량을 가져오지 못했습니다. agy에서 /usage를 열어 로그인 상태와 플랜을 확인하세요."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "agy no pudo obtener la cuota de la cuenta. Abra /usage en agy para comprobar su sesión y plan."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "agy n'a pas pu récupérer le quota du compte. Ouvrez /usage dans agy pour vérifier votre connexion et votre offre."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "agy konnte das Kontokontingent nicht abrufen. Öffnen Sie /usage in agy, um Anmeldung und Tarif zu prüfen."
+          }
+        }
+      }
+    },
+    "agy returned no readable quota windows. Check /usage in agy for details.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "agy returned no readable quota windows. Check /usage in agy for details."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "agy 未返回可读的额度窗口。请在 agy 中运行 /usage 查看详情。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "agy 未傳回可讀的額度視窗。請在 agy 中執行 /usage 檢視詳情。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "agy から読み取り可能なクォータ枠が返されませんでした。詳細は agy の /usage を確認してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "agy가 읽을 수 있는 할당량 창을 반환하지 않았습니다. 자세한 내용은 agy의 /usage에서 확인하세요."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "agy no devolvió ventanas de cuota legibles. Compruebe /usage en agy para más detalles."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "agy n'a renvoyé aucune fenêtre de quota lisible. Vérifiez /usage dans agy pour plus de détails."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "agy hat keine lesbaren Kontingentfenster zurückgegeben. Prüfen Sie /usage in agy für Details."
+          }
+        }
+      }
+    },
+    "cli.usage": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "quotapier %@ — local multi-agent quota windows, resets, history, and API-rate pricing\n\nUSAGE:\n  quotapier [status] [--agent claude,codex,antigravity] [--antigravity | --cached-antigravity] [--compact | --json] [--lang CODE]\n      Read locally cached rate-limit windows across Claude Code, Codex, and Antigravity.\n      Zero API keys; zero cloud requests. Use --compact for tmux/zsh/statusline output.\n\n  quotapier demo [--compact | --json] [--lang CODE]\n      Preview realistic Claude Code, Codex, and Antigravity quota output offline.\n\n  quotapier history [--harvest] [--agent LIST] [--store PATH] [--json] [--lang CODE]\n      Show stored quota history sparklines (pass --harvest to backfill Codex rollouts).\n\n  quotapier check-alerts [--agent LIST] [--antigravity | --cached-antigravity] [--ledger PATH] [--dry-run] [--json] [--lang CODE]\n      Evaluate once-per-period low, exhausted, and reset notifications.\n\n  quotapier price [MODEL] [--input N] [--output N] [--cache-read N] [--cache-write N] [--cache-write-1h N]\n                  [--fast] [--batch] [--us] [--json] [--lang CODE]\n      Show API-rate pricing catalog or estimate one request's API-rate cost.\n\n  quotapier --version | --help\n\nLANGUAGES:\n  --lang en|zh-Hans|zh-Hant|ja|ko|es|fr|de (or QUOTAPIER_LANG / LC_ALL / LANG)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "quotapier %@ — 本地多智能体额度窗口、重置时间、历史趋势与 API 费率估算\n\n用法：\n  quotapier [status] [--agent claude,codex,antigravity] [--antigravity | --cached-antigravity] [--compact | --json] [--lang CODE]\n      读取 Claude Code、Codex 与 Antigravity 的本地缓存限额窗口。\n      无需 API 密钥，零云端请求。配合 --compact 可用于 tmux/zsh/状态栏显示。\n\n  quotapier demo [--compact | --json] [--lang CODE]\n      离线预览逼真的 Claude Code、Codex 与 Antigravity 额度输出。\n\n  quotapier history [--harvest] [--agent LIST] [--store PATH] [--json] [--lang CODE]\n      查看已保存的额度历史迷你趋势图（传入 --harvest 可回填 Codex 记录）。\n\n  quotapier check-alerts [--agent LIST] [--antigravity | --cached-antigravity] [--ledger PATH] [--dry-run] [--json] [--lang CODE]\n      评估每周期一次的偏低、耗尽与重置提醒。\n\n  quotapier price [MODEL] [--input N] [--output N] [--cache-read N] [--cache-write N] [--cache-write-1h N]\n                  [--fast] [--batch] [--us] [--json] [--lang CODE]\n      查看 API 费率目录或估算单次请求的 API 费用。\n\n  quotapier --version | --help\n\n语言：\n  --lang en|zh-Hans|zh-Hant|ja|ko|es|fr|de（或设置 QUOTAPIER_LANG / LC_ALL / LANG）"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "quotapier %@ — 本機多代理程式額度視窗、重設時間、歷史趨勢與 API 費率估算\n\n用法：\n  quotapier [status] [--agent claude,codex,antigravity] [--antigravity | --cached-antigravity] [--compact | --json] [--lang CODE]\n      讀取 Claude Code、Codex 與 Antigravity 的本機快取限額視窗。\n      無需 API 金鑰，零雲端請求。搭配 --compact 可用於 tmux/zsh/狀態列顯示。\n\n  quotapier demo [--compact | --json] [--lang CODE]\n      離線預覽擬真的 Claude Code、Codex 與 Antigravity 額度輸出。\n\n  quotapier history [--harvest] [--agent LIST] [--store PATH] [--json] [--lang CODE]\n      檢視已儲存的額度歷史趨勢圖（傳入 --harvest 可回填 Codex 記錄）。\n\n  quotapier check-alerts [--agent LIST] [--antigravity | --cached-antigravity] [--ledger PATH] [--dry-run] [--json] [--lang CODE]\n      評估每週期一次的偏低、耗盡與重設提醒。\n\n  quotapier price [MODEL] [--input N] [--output N] [--cache-read N] [--cache-write N] [--cache-write-1h N]\n                  [--fast] [--batch] [--us] [--json] [--lang CODE]\n      檢視 API 費率目錄或估算單次請求的 API 費用。\n\n  quotapier --version | --help\n\n語言：\n  --lang en|zh-Hans|zh-Hant|ja|ko|es|fr|de（或設定 QUOTAPIER_LANG / LC_ALL / LANG）"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "quotapier %@ — ローカルのマルチエージェント・クォータ枠、リセット時刻、履歴、API 料金試算\n\n使い方:\n  quotapier [status] [--agent claude,codex,antigravity] [--antigravity | --cached-antigravity] [--compact | --json] [--lang CODE]\n      Claude Code、Codex、Antigravity のローカルキャッシュ済みレート制限枠を読み取ります。\n      API キー不要・クラウド通信ゼロ。tmux/zsh/ステータスバーには --compact を使用してください。\n\n  quotapier demo [--compact | --json] [--lang CODE]\n      Claude Code、Codex、Antigravity のサンプルクォータ出力をオフラインでプレビューします。\n\n  quotapier history [--harvest] [--agent LIST] [--store PATH] [--json] [--lang CODE]\n      保存済みのクォータ履歴スパークラインを表示します（--harvest で Codex ロールアウトから補完）。\n\n  quotapier check-alerts [--agent LIST] [--antigravity | --cached-antigravity] [--ledger PATH] [--dry-run] [--json] [--lang CODE]\n      各期間につき 1 回の残量低下・上限到達・リセット通知を判定します。\n\n  quotapier price [MODEL] [--input N] [--output N] [--cache-read N] [--cache-write N] [--cache-write-1h N]\n                  [--fast] [--batch] [--us] [--json] [--lang CODE]\n      API 料金カタログの表示、または 1 リクエストの API 料金試算を行います。\n\n  quotapier --version | --help\n\n言語:\n  --lang en|zh-Hans|zh-Hant|ja|ko|es|fr|de（または QUOTAPIER_LANG / LC_ALL / LANG）"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "quotapier %@ — 로컬 멀티 에이전트 할당량 창, 초기화 시각, 기록 및 API 요금 계산\n\n사용법:\n  quotapier [status] [--agent claude,codex,antigravity] [--antigravity | --cached-antigravity] [--compact | --json] [--lang CODE]\n      Claude Code, Codex, Antigravity의 로컬 캐시된 사용량 제한 창을 읽습니다.\n      API 키 불필요, 클라우드 요청 없음. tmux/zsh/상태 표시줄에는 --compact를 사용하세요.\n\n  quotapier demo [--compact | --json] [--lang CODE]\n      Claude Code, Codex, Antigravity 샘플 할당량 출력을 오프라인으로 미리 봅니다.\n\n  quotapier history [--harvest] [--agent LIST] [--store PATH] [--json] [--lang CODE]\n      저장된 할당량 기록 스파크라인을 표시합니다 (--harvest로 Codex 롤아웃 수집).\n\n  quotapier check-alerts [--agent LIST] [--antigravity | --cached-antigravity] [--ledger PATH] [--dry-run] [--json] [--lang CODE]\n      기간당 1회 부족·소진·초기화 알림을 평가합니다.\n\n  quotapier price [MODEL] [--input N] [--output N] [--cache-read N] [--cache-write N] [--cache-write-1h N]\n                  [--fast] [--batch] [--us] [--json] [--lang CODE]\n      API 요금 카탈로그를 표시하거나 단일 요청의 API 요금을 추정합니다.\n\n  quotapier --version | --help\n\n언어:\n  --lang en|zh-Hans|zh-Hant|ja|ko|es|fr|de (또는 QUOTAPIER_LANG / LC_ALL / LANG)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "quotapier %@ — ventanas de cuota locales multiagente, reinicios, historial y precios de API\n\nUSO:\n  quotapier [status] [--agent claude,codex,antigravity] [--antigravity | --cached-antigravity] [--compact | --json] [--lang CODE]\n      Lee las ventanas de límite de uso en caché local de Claude Code, Codex y Antigravity.\n      Sin claves API ni solicitudes a la nube. Use --compact para tmux/zsh/barra de estado.\n\n  quotapier demo [--compact | --json] [--lang CODE]\n      Previsualiza sin conexión una salida realista de cuotas de Claude Code, Codex y Antigravity.\n\n  quotapier history [--harvest] [--agent LIST] [--store PATH] [--json] [--lang CODE]\n      Muestra minigráficos del historial de cuotas (use --harvest para recopilar registros de Codex).\n\n  quotapier check-alerts [--agent LIST] [--antigravity | --cached-antigravity] [--ledger PATH] [--dry-run] [--json] [--lang CODE]\n      Evalúa alertas únicas por periodo de cuota baja, agotada y reinicio.\n\n  quotapier price [MODEL] [--input N] [--output N] [--cache-read N] [--cache-write N] [--cache-write-1h N]\n                  [--fast] [--batch] [--us] [--json] [--lang CODE]\n      Muestra el catálogo de tarifas API o estima el costo de una solicitud.\n\n  quotapier --version | --help\n\nIDIOMAS:\n  --lang en|zh-Hans|zh-Hant|ja|ko|es|fr|de (o QUOTAPIER_LANG / LC_ALL / LANG)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "quotapier %@ — fenêtres de quota locales multi-agents, réinitialisations, historique et tarifs API\n\nUTILISATION :\n  quotapier [status] [--agent claude,codex,antigravity] [--antigravity | --cached-antigravity] [--compact | --json] [--lang CODE]\n      Lit les fenêtres de limite en cache local de Claude Code, Codex et Antigravity.\n      Aucune clé API, aucune requête cloud. Utilisez --compact pour tmux/zsh/barre d'état.\n\n  quotapier demo [--compact | --json] [--lang CODE]\n      Prévisualise hors ligne une sortie réaliste des quotas Claude Code, Codex et Antigravity.\n\n  quotapier history [--harvest] [--agent LIST] [--store PATH] [--json] [--lang CODE]\n      Affiche les courbes d'historique de quota (ajoutez --harvest pour collecter les journaux Codex).\n\n  quotapier check-alerts [--agent LIST] [--antigravity | --cached-antigravity] [--ledger PATH] [--dry-run] [--json] [--lang CODE]\n      Évalue les alertes uniques par période de quota bas, épuisé et de réinitialisation.\n\n  quotapier price [MODEL] [--input N] [--output N] [--cache-read N] [--cache-write N] [--cache-write-1h N]\n                  [--fast] [--batch] [--us] [--json] [--lang CODE]\n      Affiche le catalogue des tarifs API ou estime le coût d'une requête.\n\n  quotapier --version | --help\n\nLANGUES :\n  --lang en|zh-Hans|zh-Hant|ja|ko|es|fr|de (ou QUOTAPIER_LANG / LC_ALL / LANG)"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "quotapier %@ — lokale Multi-Agent-Kontingentfenster, Resets, Verlauf und API-Preise\n\nVERWENDUNG:\n  quotapier [status] [--agent claude,codex,antigravity] [--antigravity | --cached-antigravity] [--compact | --json] [--lang CODE]\n      Liest lokal zwischengespeicherte Limitfenster von Claude Code, Codex und Antigravity.\n      Keine API-Schlüssel, keine Cloud-Anfragen. Nutzen Sie --compact für tmux/zsh/Statuszeile.\n\n  quotapier demo [--compact | --json] [--lang CODE]\n      Zeigt eine realistische Offline-Vorschau der Kontingente von Claude Code, Codex und Antigravity.\n\n  quotapier history [--harvest] [--agent LIST] [--store PATH] [--json] [--lang CODE]\n      Zeigt Sparklines des gespeicherten Kontingentverlaufs (--harvest liest Codex-Rollouts ein).\n\n  quotapier check-alerts [--agent LIST] [--antigravity | --cached-antigravity] [--ledger PATH] [--dry-run] [--json] [--lang CODE]\n      Wertet einmalige Warnungen pro Zeitraum für niedriges, erschöpftes und zurückgesetztes Kontingent aus.\n\n  quotapier price [MODEL] [--input N] [--output N] [--cache-read N] [--cache-write N] [--cache-write-1h N]\n                  [--fast] [--batch] [--us] [--json] [--lang CODE]\n      Zeigt den API-Preiskatalog oder schätzt die API-Kosten einer einzelnen Anfrage.\n\n  quotapier --version | --help\n\nSPRACHEN:\n  --lang en|zh-Hans|zh-Hant|ja|ko|es|fr|de (oder QUOTAPIER_LANG / LC_ALL / LANG)"
+          }
+        }
+      }
+    },
+    "duration.d": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lldd"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld天"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld天"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld日"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld일"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lldd"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld j"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld T."
+          }
+        }
+      }
+    },
+    "duration.dh": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lldd %lldh"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld天%2$lld小时"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld天%2$lld小時"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld日%2$lld時間"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld일 %2$lld시간"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lldd %2$lldh"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld j %2$lld h"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld T. %2$lld Std."
+          }
+        }
+      }
+    },
+    "duration.h": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lldh"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld小时"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld小時"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld時間"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld시간"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lldh"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld h"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Std."
+          }
+        }
+      }
+    },
+    "duration.hm": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lldh %lldm"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld小时%2$lld分钟"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld小時%2$lld分鐘"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld時間%2$lld分"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld시간 %2$lld분"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lldh %2$lldm"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld h %2$lld min"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld Std. %2$lld Min."
+          }
+        }
+      }
+    },
+    "duration.m": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lldm"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld分钟"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld分鐘"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld分"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld분"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lldm"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld min"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Min."
+          }
+        }
+      }
+    },
+    "duration.under1m": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "<1m"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "<1分钟"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "<1分鐘"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1分未満"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1분 미만"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "<1m"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "<1 min"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "<1 Min."
+          }
+        }
+      }
+    },
+    "resets in %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "resets in %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@后重置"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@後重設"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@後にリセット"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 후 초기화"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "se reinicia en %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "réinitialisation dans %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset in %@"
+          }
+        }
+      }
+    },
+    "window.5-hour": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5-hour"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5 小时"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5 小時"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5時間"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5시간"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5 horas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5 heures"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5-Stunden"
+          }
+        }
+      }
+    },
+    "window.7-day": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7-day"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7 天"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7 天"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7日間"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7일"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7 días"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7 jours"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7-Tage"
+          }
+        }
+      }
+    },
+    "window.Weekly": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekly"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每周"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每週"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "週間"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "주간"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Semanal"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hebdomadaire"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wöchentlich"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}
