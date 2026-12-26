@@ -283,8 +283,9 @@ public enum QuotaReader {
         homePath: String,
         complete: inout Bool
     ) -> (windows: [QuotaWindow], expired: [String]) {
-        func newestPerWindow(in tail: Data, session s: CodexCandidate, replayedUntil: Date?, stopWhen known: Set<String>) -> [String: QuotaWindow] {
+        func newestPerWindow(in tail: Data, session s: CodexCandidate, replayedUntil: Date?) -> [String: QuotaWindow] {
             var found: [String: QuotaWindow] = [:]
+            let source = QuotaSupport.abbreviate(s.path, home: homePath)
             let ownFrom = replayedUntil.map { QuotaSupport.codexReplayedPrefixEnd(in: tail, limit: $0) } ?? tail.startIndex
             QuotaSupport.forEachLine(in: tail, reversed: true) { line in
                 guard line.startIndex >= ownFrom else { return false }
@@ -293,10 +294,15 @@ public enum QuotaReader {
                       let p = o["payload"] as? [String: Any],
                       let rl = p["rate_limits"] as? [String: Any] else { return true }
                 let at = date(o.qpString("timestamp"))
-                for window in parseCodexRateLimits(rl, fetchedAt: at, source: QuotaSupport.abbreviate(s.path, home: homePath)) {
-                    if found[window.id] == nil { found[window.id] = window }
+                for window in parseCodexRateLimits(rl, fetchedAt: at, source: source) {
+                    // Scanning backwards, the later line wins ties and undated readings.
+                    // Only override it when the timestamps prove this event is newer.
+                    if let existing = found[window.id] {
+                        guard let previous = existing.fetchedAt, let at, at > previous else { continue }
+                    }
+                    found[window.id] = window
                 }
-                return known.isEmpty || !known.isSubset(of: Set(found.keys))
+                return true
             }
             return found
         }
@@ -330,7 +336,7 @@ public enum QuotaReader {
                 hasMore = QuotaSupport.fileSize(url) > Int64(initialTailBytes)
             }
             let replayedUntil = QuotaSupport.codexReplayLimit(firstLine: QuotaSupport.firstLine(of: url))
-            perFile.append((s, url, replayedUntil, newestPerWindow(in: tail, session: s, replayedUntil: replayedUntil, stopWhen: []), hasMore))
+            perFile.append((s, url, replayedUntil, newestPerWindow(in: tail, session: s, replayedUntil: replayedUntil), hasMore))
         }
         let windowIDs = Set(perFile.flatMap { $0.3.keys })
         let searchForUnknownWindows = windowIDs.count <= 1
@@ -339,10 +345,9 @@ public enum QuotaReader {
             ($0.0.endedAt ?? .distantPast, $0.0.path) > ($1.0.endedAt ?? .distantPast, $1.0.path)
         }) {
             var found = found
-            if hasMore, searchForUnknownWindows || !windowIDs.isSubset(of: Set(found.keys)) {
+            if hasMore, searchForUnknownWindows || !windowIDs.isSubset(of: found.keys) {
                 if let deeper = QuotaSupport.tail(of: url, bytes: 8 * 1024 * 1024) {
-                    found = newestPerWindow(in: deeper, session: s, replayedUntil: replayedUntil,
-                                            stopWhen: searchForUnknownWindows ? [] : windowIDs)
+                    found = newestPerWindow(in: deeper, session: s, replayedUntil: replayedUntil)
                 } else {
                     complete = false
                 }

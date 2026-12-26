@@ -176,7 +176,7 @@ struct QuotaPierMain {
             if QuotaSupport.isDirectory(url) {
                 failUsage(QuotaPierLocalization.format("Path for --store is a directory, expected a file path: %@", storePath))
             }
-            store = QuotaHistory(file: url)
+            store = QuotaHistory(file: url, recoverUnreadable: false)
         } else {
             store = QuotaHistory.shared
         }
@@ -196,6 +196,10 @@ struct QuotaPierMain {
             }
         }
         var history = await store.load()
+        if let readError = await store.lastPersistenceError() {
+            fputs(QuotaPierLocalization.format("Error: %@", readError) + "\n", stderr)
+            exit(1)
+        }
         if !opts.agents.isEmpty {
             let prefixes = opts.agents.map { "\($0.rawValue)|" }
             let matches: (String) -> Bool = { id in prefixes.contains(where: { id.hasPrefix($0) }) }

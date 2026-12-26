@@ -77,10 +77,14 @@ public actor QuotaHistory {
     private let reader: FileReader
     private let fileProvider: @Sendable () -> URL
     private let isDefaultStore: Bool
+    private let recoverUnreadable: Bool
+    private static let maxBytes = 32 << 20
 
+    /// Disable recovery for arbitrary user-supplied paths to avoid moving unrelated files.
     public init(
         file: URL? = nil,
         fileProvider: (@Sendable () -> URL)? = nil,
+        recoverUnreadable: Bool = true,
         reader: @escaping FileReader = QuotaHistory.defaultRead
     ) {
         if let file {
@@ -93,6 +97,7 @@ public actor QuotaHistory {
             self.fileProvider = { QuotaSupport.defaultCacheDirectory().appending(path: Self.fileName) }
             self.isDefaultStore = true
         }
+        self.recoverUnreadable = recoverUnreadable
         self.reader = reader
     }
 
@@ -111,7 +116,7 @@ public actor QuotaHistory {
         if access(url.path, R_OK) != 0, errno == EACCES || errno == EPERM {
             return (nil, .skipped)
         }
-        guard let data = QuotaSupport.readRegularFile(url, maxBytes: 32 << 20) else { return (nil, .failed) }
+        guard let data = QuotaSupport.readRegularFile(url, maxBytes: maxBytes) else { return (nil, .failed) }
         return (data, .ok)
     }
 
@@ -166,10 +171,11 @@ public actor QuotaHistory {
     private var loadedStamp: DiskStamp?
     private var keys: Set<QuotaSample.Key> = []
     private var cached: QuotaHistorySnapshot?
-    private var needsSave = false
+    private var pending: (samples: [QuotaSample], harvested: [Harvest])?
     private var lastSaveError: String?
+    private var lastReadError: String?
 
-    public func lastPersistenceError() -> String? { lastSaveError }
+    public func lastPersistenceError() -> String? { lastSaveError ?? lastReadError }
 
     private static func diskStamp(of url: URL) -> DiskStamp? {
         var st = stat()
@@ -183,7 +189,11 @@ public actor QuotaHistory {
     }
 
     public func load() -> QuotaHistorySnapshot {
-        guard let file = loadStored() else { return QuotaHistorySnapshot() }
+        guard let file = loadStored() else {
+            lastReadError = CocoaError(.fileReadUnknown, userInfo: [NSFilePathErrorKey: url.path]).localizedDescription
+            return QuotaHistorySnapshot()
+        }
+        lastReadError = nil
         if let cached { return cached }
         let built = snapshot(of: file)
         cached = built
@@ -204,15 +214,13 @@ public actor QuotaHistory {
         }
         let read = reader(url)
         guard let data = read.data else {
-            if read.outcome == .absent { let fresh = Stored(); adopt(fresh, stamp: nil); return fresh }
+            if read.outcome == .absent { return adoptRead(Stored(), stamp: nil) }
             switch read.outcome {
             case .timedOut, .skipped: return nil
             case .ok, .failed, .absent: break
             }
-            guard setAside() else { return nil }
-            let fresh = Stored()
-            adopt(fresh, stamp: nil)
-            return fresh
+            guard recoverUnreadable, setAside() else { return nil }
+            return adoptRead(Stored(), stamp: nil)
         }
         let decoder = JSONDecoder()
         decoder.dateDecodingStrategy = .secondsSince1970
@@ -220,13 +228,13 @@ public actor QuotaHistory {
             if file.samples.contains(where: { !$0.isUsable }) {
                 file.samples = file.samples.filter(\.isUsable)
             }
-            adopt(file, stamp: Self.diskStamp(of: url))
-            return file
+            return adoptRead(file, stamp: currentStamp)
         }
-        guard setAside() else { return nil }
-        let fresh = Stored()
-        adopt(fresh, stamp: nil)
-        return fresh
+        if !recoverUnreadable, data.isEmpty {
+            return adoptRead(Stored(), stamp: currentStamp)
+        }
+        guard recoverUnreadable, setAside() else { return nil }
+        return adoptRead(Stored(), stamp: nil)
     }
 
     private func setAside() -> Bool {
@@ -242,6 +250,19 @@ public actor QuotaHistory {
         } catch {
             return false
         }
+    }
+
+    // A different writer can commit between a failed save and its retry. Reapply
+    // only our pending changes, without reviving old entries removed on disk.
+    private func adoptRead(_ disk: Stored, stamp: DiskStamp?) -> Stored {
+        var file = disk
+        if let pending {
+            let paths = Set(disk.harvested.map(\.path))
+            let marks = pending.harvested.filter { !paths.contains($0.path) }
+            _ = Self.merge(pending.samples, harvested: marks, into: &file, keys: Set(disk.samples.map(\.key)))
+        }
+        adopt(file, stamp: stamp)
+        return file
     }
 
     private func adopt(_ file: Stored, stamp: DiskStamp?) {
@@ -261,7 +282,7 @@ public actor QuotaHistory {
 
     @discardableResult
     public func record(_ incoming: [QuotaSample], harvested: [Rollout] = []) -> QuotaHistorySnapshot {
-        guard !incoming.isEmpty || !harvested.isEmpty || needsSave else {
+        guard !incoming.isEmpty || !harvested.isEmpty || pending != nil else {
             return load()
         }
         return QuotaSupport.withFileLock(at: lockURL) {
@@ -269,65 +290,87 @@ public actor QuotaHistory {
                 lastSaveError = "Unable to open quota history store at \(url.path)"
                 return QuotaHistorySnapshot()
             }
-            let arrivals = incoming.filter { $0.isUsable && !keys.contains($0.key) }
-            var changed = !arrivals.isEmpty
-            if !harvested.isEmpty {
-                var marks: [Harvest] = []
-                var paths = Set<String>()
-                for item in harvested where paths.insert(item.path).inserted {
-                    marks.append(Harvest(path: item.path, fingerprint: item.fingerprint))
-                }
-                marks += file.harvested.filter { !paths.contains($0.path) }
-                let capped = Array(marks.prefix(Self.harvestCapacity))
-                if capped != file.harvested { file.harvested = capped; changed = true }
+            let marks = harvested.map { Harvest(path: $0.path, fingerprint: $0.fingerprint) }
+            if Self.merge(incoming, harvested: marks, into: &file, keys: keys) || pending != nil {
+                save(file)
+            } else {
+                lastSaveError = nil
             }
-            guard changed else {
-                if needsSave { save(file) }
-                return load()
-            }
-
-            var byWindow = Dictionary(grouping: file.samples, by: \.window)
-            var seen = keys
-            for sample in arrivals {
-                guard seen.insert(sample.key).inserted else { continue }
-                byWindow[sample.window, default: []].append(sample)
-                if file.firstSeen[sample.window].map({ sample.at < $0 }) ?? true { file.firstSeen[sample.window] = sample.at }
-            }
-
-            for (window, list) in byWindow {
-                var sorted = list.sorted { $0.at < $1.at }
-                if sorted.count > Self.capacityPerWindow { sorted.removeFirst(sorted.count - Self.capacityPerWindow) }
-                byWindow[window] = sorted
-            }
-            if byWindow.count > Self.capacityWindows {
-                let newest: ([QuotaSample]) -> Date = { $0.last?.at ?? .distantPast }
-                let keep = Set(byWindow.sorted { (newest($0.value), $0.key) > (newest($1.value), $1.key) }
-                    .prefix(Self.capacityWindows).map(\.key))
-                byWindow = byWindow.filter { keep.contains($0.key) }
-                file.firstSeen = file.firstSeen.filter { byWindow[$0.key] != nil }
-            }
-            file.samples = byWindow.values.flatMap { $0 }.sorted { ($0.at, $0.window) < ($1.at, $1.window) }
-            adopt(file, stamp: loadedStamp)
-            save(file)
             return load()
         }
     }
 
+    private static func merge(
+        _ incoming: [QuotaSample], harvested: [Harvest], into file: inout Stored, keys: Set<QuotaSample.Key>
+    ) -> Bool {
+        let arrivals = incoming.filter { $0.isUsable && !keys.contains($0.key) }
+        var changed = !arrivals.isEmpty
+        if !harvested.isEmpty {
+            var marks: [Harvest] = []
+            var paths = Set<String>()
+            for item in harvested where paths.insert(item.path).inserted {
+                marks.append(item)
+            }
+            marks += file.harvested.filter { !paths.contains($0.path) }
+            let capped = Array(marks.prefix(Self.harvestCapacity))
+            if capped != file.harvested { file.harvested = capped; changed = true }
+        }
+        guard changed else { return false }
+
+        var byWindow = Dictionary(grouping: file.samples, by: \.window)
+        var seen = keys
+        for sample in arrivals {
+            guard seen.insert(sample.key).inserted else { continue }
+            byWindow[sample.window, default: []].append(sample)
+            if file.firstSeen[sample.window].map({ sample.at < $0 }) ?? true { file.firstSeen[sample.window] = sample.at }
+        }
+
+        for (window, list) in byWindow {
+            var sorted = list.sorted { $0.at < $1.at }
+            if sorted.count > Self.capacityPerWindow { sorted.removeFirst(sorted.count - Self.capacityPerWindow) }
+            byWindow[window] = sorted
+        }
+        if byWindow.count > Self.capacityWindows {
+            let newest: ([QuotaSample]) -> Date = { $0.last?.at ?? .distantPast }
+            let keep = Set(byWindow.sorted { (newest($0.value), $0.key) > (newest($1.value), $1.key) }
+                .prefix(Self.capacityWindows).map(\.key))
+            byWindow = byWindow.filter { keep.contains($0.key) }
+            file.firstSeen = file.firstSeen.filter { byWindow[$0.key] != nil }
+        }
+        file.samples = byWindow.values.flatMap { $0 }.sorted { ($0.at, $0.window) < ($1.at, $1.window) }
+        return true
+    }
+
     private func save(_ file: Stored) {
-        needsSave = true
+        let target = url
         let encoder = JSONEncoder()
         encoder.dateEncodingStrategy = .secondsSince1970
         encoder.outputFormatting = [.sortedKeys]
         do {
-            try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+            try FileManager.default.createDirectory(at: target.deletingLastPathComponent(), withIntermediateDirectories: true)
             let data = try encoder.encode(file)
-            try data.write(to: url, options: [.atomic])
-            loadedStamp = Self.diskStamp(of: url)
-            needsSave = false
+            guard data.count <= Self.maxBytes else {
+                throw CocoaError(.fileWriteUnknown, userInfo: [NSFilePathErrorKey: target.path])
+            }
+            var info = stat()
+            guard loadedStamp == Self.diskStamp(of: target),
+                  loadedStamp != nil || (lstat(target.path, &info) != 0 && errno == ENOENT) else {
+                throw CocoaError(.fileWriteFileExists, userInfo: [NSFilePathErrorKey: target.path])
+            }
+            try data.write(to: target, options: [.atomic])
+            loadedStamp = Self.diskStamp(of: target)
+            pending = nil
             lastSaveError = nil
         } catch {
+            let savedKeys = keys.subtracting((pending?.samples ?? []).map(\.key))
+            let savedMarks = Set(stored?.harvested ?? []).subtracting(pending?.harvested ?? [])
+            pending = (
+                file.samples.filter { !savedKeys.contains($0.key) },
+                file.harvested.filter { !savedMarks.contains($0) }
+            )
             lastSaveError = error.localizedDescription
         }
+        adopt(file, stamp: loadedStamp)
     }
 
     public nonisolated static func codexSamples(in line: Data) -> [QuotaSample] {
@@ -353,6 +396,11 @@ public actor QuotaHistory {
         public mutating func add(line: Data) {
             for sample in QuotaHistory.codexSamples(in: line) { add(sample) }
         }
+
+        fileprivate mutating func rollback(to count: Int) {
+            for sample in samples.dropFirst(count) { keys.remove(sample.key) }
+            samples.removeLast(samples.count - count)
+        }
     }
 
     @discardableResult
@@ -367,7 +415,6 @@ public actor QuotaHistory {
         let candidates = rollouts
             .sorted { ($0.endedAt, $0.path) > ($1.endedAt, $1.path) }
             .filter { $0.endedAt >= cutoff && seenPaths.insert($0.path).inserted && done[$0.path] != $0.fingerprint }
-        guard !candidates.isEmpty else { return load() }
 
         var budget = Self.backfillBudget
         var collector = SampleCollector()
@@ -378,6 +425,7 @@ public actor QuotaHistory {
             guard QuotaSupport.exists(url) else { continue }
             let size = QuotaSupport.rolloutContentBytes(url)
             if size <= Self.fullReadLimit {
+                let startCount = collector.samples.count
                 var replay = QuotaSupport.CodexReplayedPrefix()
                 var bytesRead: UInt64 = 0
                 let cap = UInt64(min(Int64(Zstd.defaultMaxDecompressedBytes), max(Self.fullReadLimit, budget)))
@@ -391,7 +439,11 @@ public actor QuotaHistory {
                     return true
                 }
                 budget -= Int64(clamping: bytesRead > 0 ? bytesRead : UInt64(max(0, size)))
-                guard complete else { continue }
+                guard complete else {
+                    // A truncated stream or a failed checksum can surface after several chunks.
+                    collector.rollback(to: startCount)
+                    continue
+                }
             } else if let tail = QuotaSupport.tail(of: url, bytes: Self.tailBytes) {
                 budget -= Int64(tail.count)
                 let limit = QuotaSupport.codexReplayLimit(firstLine: QuotaSupport.firstLine(of: url))
@@ -405,6 +457,7 @@ public actor QuotaHistory {
             }
             marks.append(rollout)
         }
+        // Even if all fingerprints match, record may need to retry a pending save.
         return record(collector.samples, harvested: marks)
     }
 

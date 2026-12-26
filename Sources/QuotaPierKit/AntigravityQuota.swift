@@ -77,6 +77,7 @@ public struct AntigravityQuotaPolicy: Sendable, Equatable {
 /// Reads Antigravity account quota via `agy --print /usage --output-format json` (zero model turns).
 public enum AntigravityQuota {
     public static let minimumVersion = "1.1.11"
+    private static let maxCacheBytes = 256 * 1024
 
     public static var defaultCacheFile: URL {
         QuotaSupport.defaultCacheDirectory().appending(path: "antigravity-quota-v1.json")
@@ -103,12 +104,15 @@ public enum AntigravityQuota {
         let target = file ?? defaultCacheFile
         try FileManager.default.createDirectory(at: target.deletingLastPathComponent(), withIntermediateDirectories: true)
         let data = try JSONEncoder().encode(windows)
+        guard data.count <= maxCacheBytes else {
+            throw CocoaError(.fileWriteUnknown, userInfo: [NSFilePathErrorKey: target.path])
+        }
         try data.write(to: target, options: .atomic)
     }
 
     public static func lastCheck(from file: URL? = nil) -> [QuotaWindow] {
         let target = file ?? defaultCacheFile
-        guard let data = QuotaSupport.readRegularFile(target, maxBytes: 256 * 1024),
+        guard let data = QuotaSupport.readRegularFile(target, maxBytes: maxCacheBytes),
               let windows = try? JSONDecoder().decode([QuotaWindow].self, from: data),
               let checkedAt = windows.first?.fetchedAt,
               windows.allSatisfy({ $0.agent == .antigravity && $0.fetchedAt == checkedAt && (0...100).contains($0.usedPercent) }),

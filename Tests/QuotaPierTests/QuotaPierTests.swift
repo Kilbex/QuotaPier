@@ -119,6 +119,27 @@ struct QuotaPierTests {
         #expect(merged.expired.count == 1)
     }
 
+    @Test("Codex prefers newer timestamps per window and uses file order for ties or missing dates",
+          arguments: [false, true])
+    func codexNewestTimestampWithinRollout(compressed: Bool) throws {
+        let dir = FileManager.default.temporaryDirectory.appending(path: "quotapier-order-\(UUID().uuidString)")
+        defer { try? FileManager.default.removeItem(at: dir) }
+        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        let file = dir.appending(path: compressed ? "rollout.jsonl.zst" : "rollout.jsonl")
+        let data = Data("""
+        {"payload":{"rate_limits":{"primary":{"used_percent":99}}}}
+        {"timestamp":"2027-01-15T08:00:00Z","payload":{"rate_limits":{"primary":{"used_percent":24}}}}
+        {"timestamp":"2027-01-15T08:00:00Z","payload":{"rate_limits":{"primary":{"used_percent":85},"secondary":{"used_percent":42}}}}
+        {"timestamp":"2027-01-15T07:00:00Z","payload":{"rate_limits":{"primary":{"used_percent":12}}}}
+        {"timestamp":"bad","payload":{"rate_limits":{"secondary":{"used_percent":11}}}}
+        """.utf8)
+        try (compressed ? Self.makeRawZstdFrame(data) : data).write(to: file)
+        let now = Date(timeIntervalSince1970: 1_800_000_000)
+        let result = QuotaReader.readCodex(candidates: [], recentRollouts: [file], now: now)
+        #expect(result.windows.map(\.usedPercent) == [85, 11])
+        #expect(result.windows.map(\.fetchedAt) == [now, nil])
+    }
+
     @Test("RFC3339 zero-alloc parser handles Z, fractional seconds, and timezone offsets")
     func rfc3339Parser() {
         let a = QuotaReader.parseRFC3339("2026-12-17T15:00:00Z")
@@ -190,6 +211,55 @@ struct QuotaPierTests {
         #expect(files.contains { $0.hasPrefix(QuotaHistory.unreadablePrefix) })
     }
 
+    @Test("Retrying a failed history write merges pending samples with another writer's changes")
+    func historyRetryAfterConcurrentWrite() async throws {
+        let dir = FileManager.default.temporaryDirectory.appending(path: "quotapier-merge-\(UUID().uuidString)")
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let file = dir.appending(path: QuotaHistory.fileName)
+        let history = QuotaHistory(file: file)
+        _ = await history.load()
+        try FileManager.default.createDirectory(at: file, withIntermediateDirectories: true)
+        let now = Date(timeIntervalSince1970: 1_800_000_000)
+        let first = QuotaSample(window: "claude|session", at: now, usedPercent: 25, resetsAt: nil)
+        let second = QuotaSample(window: first.window, at: now.addingTimeInterval(120), usedPercent: 50, resetsAt: nil)
+        _ = await history.record([first])
+        #expect(await history.lastPersistenceError() != nil)
+        try FileManager.default.removeItem(at: file)
+        _ = await QuotaHistory(file: file).record([second])
+        #expect(await history.load().samples(for: first.window) == [first, second])
+        _ = await history.record([])
+        #expect(await history.lastPersistenceError() == nil)
+        let saved = await QuotaHistory(file: file).load()
+        #expect(saved.samples(for: first.window) == [first, second])
+        #expect(saved.firstSeen[first.window] == first.at)
+    }
+
+    @Test("An explicit CLI history path never moves or overwrites an unrelated file")
+    func unrelatedCLIHistoryFile() async throws {
+        final class TestBundle {}
+        let bin = Bundle(for: TestBundle.self).bundleURL.deletingLastPathComponent().appending(path: "quotapier")
+        let dir = FileManager.default.temporaryDirectory.appending(path: "quotapier-path-\(UUID().uuidString)")
+        defer { try? FileManager.default.removeItem(at: dir) }
+        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        let env = ["HOME": dir.path, "CLAUDE_CONFIG_DIR": dir.path, "CODEX_HOME": dir.path, "QUOTAPIER_LANG": "en"]
+        let state = #"{"cachedUsageUtilization":{"fetchedAtMs":1800000000000,"utilization":{"five_hour":{"utilization":20}}}}"#
+        try Data(state.utf8).write(to: dir.appending(path: ".claude.json"))
+        let target = dir.appending(path: "config.json")
+        let original = Data(#"{"unrelated":"keep me"}"#.utf8)
+        let args = ["history", "--agent", "claude", "--store", target.path, "--json"]
+        for flags in [[], ["--harvest"]] {
+            try original.write(to: target)
+            let result = try await QuotaSupport.runCommand(bin.path, args + flags, cwd: dir.path, env: env)
+            #expect(result.status == 1)
+            #expect(try Data(contentsOf: target) == original)
+        }
+        // An empty temporary file remains a valid starting point for a new store.
+        try Data().write(to: target)
+        let result = try await QuotaSupport.runCommand(bin.path, args + ["--harvest"], cwd: dir.path, env: env)
+        #expect(result.succeeded)
+        #expect(await QuotaHistory(file: target).load().sampleCount == 1)
+    }
+
     @Test("QuotaNotifier fires once per period, tolerates reset jitter, and schedules resets")
     func notifierDecisions() {
         let now = Date(timeIntervalSince1970: 1_800_000_000)
@@ -251,6 +321,47 @@ struct QuotaPierTests {
 
         let newFP = await store.harvestCodex([.init(path: rollout.path, fingerprint: "fp2", endedAt: now)], now: now)
         #expect(newFP.sampleCount == 2)
+    }
+
+    @Test("Repeating a Codex harvest retries a failed save even when its fingerprint is unchanged")
+    func harvestCodexRetriesPendingSave() async throws {
+        let dir = FileManager.default.temporaryDirectory.appending(path: "quotapier-harvest-retry-\(UUID().uuidString)")
+        defer { try? FileManager.default.removeItem(at: dir) }
+        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        let file = dir.appending(path: QuotaHistory.fileName)
+        let history = QuotaHistory(file: file)
+        let now = Date(timeIntervalSince1970: 1_800_000_000)
+        let url = dir.appending(path: "rollout.jsonl")
+        let rollout = QuotaHistory.Rollout(path: url.path, fingerprint: "unchanged", endedAt: now)
+        let line = #"{"timestamp":"2027-01-15T08:00:00Z","payload":{"rate_limits":{"primary":{"used_percent":25}}}}"#
+        try Data(line.utf8).write(to: url)
+
+        _ = await history.load()
+        try FileManager.default.createDirectory(at: file, withIntermediateDirectories: false)
+        #expect(await history.harvestCodex([rollout], now: now).sampleCount == 1)
+        #expect(await history.lastPersistenceError() != nil)
+        try FileManager.default.removeItem(at: file)
+        _ = await history.harvestCodex([rollout], now: now)
+        #expect(await history.lastPersistenceError() == nil)
+        #expect(await QuotaHistory(file: file).load().sampleCount == 1)
+    }
+
+    @Test("A truncated compressed rollout contributes no samples until it can be read completely")
+    func incompleteCodexHarvest() async throws {
+        let dir = FileManager.default.temporaryDirectory.appending(path: "quotapier-incomplete-\(UUID().uuidString)")
+        defer { try? FileManager.default.removeItem(at: dir) }
+        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        let now = Date(timeIntervalSince1970: 1_800_000_000)
+        let url = dir.appending(path: "rollout.jsonl.zst")
+        let history = QuotaHistory(file: dir.appending(path: QuotaHistory.fileName))
+        let rollout = QuotaHistory.Rollout(path: url.path, fingerprint: "test", endedAt: now)
+        let line = #"{"timestamp":"2027-01-15T08:00:00Z","payload":{"rate_limits":{"primary":{"used_percent":25}}}}"#
+        let payload = Data((line + "\n").utf8) + Data(repeating: 0x20, count: Zstd.chunk)
+        let frame = Self.makeRawZstdFrame(payload)
+        try frame.dropLast().write(to: url)
+        #expect(await history.harvestCodex([rollout], now: now).sampleCount == 0)
+        try frame.write(to: url)
+        #expect(await history.harvestCodex([rollout], now: now).sampleCount == 1)
     }
 
     @Test("Offline demo builds consistent multi-agent fixture report")
@@ -576,6 +687,11 @@ struct QuotaPierTests {
         let oversized = dir.appending(path: "big.json")
         try Data(repeating: 0x20, count: 300 * 1024).write(to: oversized)
         #expect(AntigravityQuota.lastCheck(from: oversized).isEmpty)
+
+        var large = windows
+        large[0].label = String(repeating: "x", count: 256 * 1024)
+        #expect(throws: (any Error).self) { try AntigravityQuota.saveThrowing(large, to: nested) }
+        #expect(AntigravityQuota.lastCheck(from: nested) == windows)
     }
 
     @Test("QuotaNoticeStore creates missing parent directories and QuotaNotifier cancels stale account resets")
